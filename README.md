@@ -12,6 +12,14 @@ Designed to solve real-world Thai NLP & financial RAG failure modes:
 
 ---
 
+## Minimal Web UI Preview
+
+Built-in minimal web interface (`GET /`) showing both a **pre-generation Guardrail refusal** (`0 ms` LLM call on an out-of-domain gold price query) and a **Pydantic-cited answer** (`bot_sns_11_credit_card.pdf`, Page 1) with live latency telemetry:
+
+![Thai Financial RAG Minimal Web UI](docs/screenshots/web_ui.png)
+
+---
+
 ## Architecture
 
 ```mermaid
