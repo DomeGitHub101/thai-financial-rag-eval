@@ -1,0 +1,62 @@
+[
+  {
+    "filename": "bot_sns_11_credit_card.pdf",
+    "doc_type": "bot_regulation",
+    "source_url": "https://www.bot.or.th/content/dam/bot/documents/th/our-services/bot-license-check/interest.pdf",
+    "bytes": 141699
+  },
+  {
+    "filename": "bot_responsible_lending_circular.pdf",
+    "doc_type": "bot_regulation",
+    "source_url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2568/ThaiPDF/25680030.pdf",
+    "bytes": 4335674
+  },
+  {
+    "filename": "scb_savings_sales_sheet.pdf",
+    "doc_type": "product_terms",
+    "source_url": "https://www.scb.co.th/content/media/personal-banking/product-sales-sheet/deposits/normal-savings-account-th.pdf?wcmmode=disabled&payroll-deposits?payroll-solutions",
+    "bytes": 261300
+  },
+  {
+    "filename": "scb_fixed_deposit_sales_sheet.pdf",
+    "doc_type": "product_terms",
+    "source_url": "https://www.scb.co.th/content/media/personal-banking/product-sales-sheet/deposits/normal-fixed-account-th.pdf?35007001&master_id=INGG.112895410967108139470.html",
+    "bytes": 353290
+  },
+  {
+    "filename": "scb_fcd_sales_sheet.pdf",
+    "doc_type": "product_terms",
+    "source_url": "https://www.scb.co.th/content/media/personal-banking/product-sales-sheet/deposits/foreign-currency-deposit.pdf",
+    "bytes": 289264
+  },
+  {
+    "filename": "scb_debit_lets_sales_sheet.pdf",
+    "doc_type": "product_terms",
+    "source_url": "https://www.scb.co.th/content/media/personal-banking/product-sales-sheet/debit-cards/let-scb-extra-plus.pdf?MRK_CMPG_SOURCE=imd_im",
+    "bytes": 268159
+  },
+  {
+    "filename": "scb_planet_plus_sales_sheet.pdf",
+    "doc_type": "product_terms",
+    "source_url": "https://www.scb.co.th/content/media/personal-banking/product-sales-sheet/services/planet-plus.pdf?eid=THStoriesTMAFB06%2525252525252525253Feid=THStoriesTMAFB06&eid=THStoriesTMAFB06?eid=THStoriesTMAFB06",
+    "bytes": 188475
+  },
+  {
+    "filename": "bot_4_2568_mobile_banking_security.pdf",
+    "doc_type": "bot_regulation",
+    "source_url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FOG/2568/ThaiPDF/25680027.pdf",
+    "bytes": 1073023
+  },
+  {
+    "filename": "bot_2568_ai_risk_management.pdf",
+    "doc_type": "bot_regulation",
+    "source_url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FOG/2568/ThaiPDF/25680178.pdf",
+    "bytes": 931387
+  },
+  {
+    "filename": "bot_42_2568_related_lending.pdf",
+    "doc_type": "bot_regulation",
+    "source_url": "https://www.bot.or.th/content/dam/bot/fipcs/documents/FPG/2568/ThaiPDF/25680195.pdf",
+    "bytes": 1996567
+  }
+]

@@ -1,0 +1,365 @@
+[
+  {
+    "id": "q01",
+    "category": "factual",
+    "question": "ตามประกาศ ธปท. เพดานอัตราดอกเบี้ยบัตรเครดิต (Credit Card) สูงสุดไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+    "expected_answer": "ไม่เกินร้อยละ 16 ต่อปี (คำนวณแบบลดต้นลดดอก ตามประกาศ ธปท. ที่ สนส. 11/2563)",
+    "expected_sources": [{"filename": "bot_sns_11_credit_card.pdf", "pages": [1]}],
+    "key_facts": ["16", "สนส. 11/2563"]
+  },
+  {
+    "id": "q02",
+    "category": "factual",
+    "question": "เพดานอัตราดอกเบี้ยสินเชื่อส่วนบุคคลภายใต้การกำกับ (P-Loan) กรณีมีทะเบียนรถเป็นหลักประกัน และกรณีไม่มีทะเบียนรถเป็นหลักประกัน ต่างกันอย่างไร?",
+    "expected_answer": "กรณีมิใช่สินเชื่อที่มีทะเบียนรถเป็นหลักประกันไม่เกินร้อยละ 25 ต่อปี ส่วนกรณีมีทะเบียนรถเป็นหลักประกันไม่เกินร้อยละ 24 ต่อปี",
+    "expected_sources": [{"filename": "bot_sns_11_credit_card.pdf", "pages": [1]}],
+    "key_facts": ["25", "24"]
+  },
+  {
+    "id": "q03",
+    "category": "factual",
+    "question": "สินเชื่อรายย่อยเพื่อการประกอบอาชีพภายใต้การกำกับ (Nano Finance) กำหนดเพดานอัตราดอกเบี้ยไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+    "expected_answer": "ไม่เกินร้อยละ 33 ต่อปี (ตามประกาศ ธปท. ที่ สนส. 13/2563)",
+    "expected_sources": [{"filename": "bot_sns_11_credit_card.pdf", "pages": [1]}],
+    "key_facts": ["33", "สนส. 13/2563"]
+  },
+  {
+    "id": "q04",
+    "category": "factual",
+    "question": "ประกาศ ธปท. ที่ 55/2568 กำหนดเพดานดอกเบี้ยเช่าซื้อรถยนต์ใหม่ รถยนต์ใช้แล้ว และรถจักรยานยนต์ไว้ที่ร้อยละเท่าใดต่อปี?",
+    "expected_answer": "ไม่เกินร้อยละ 10 ต่อปีสำหรับรถยนต์ใหม่ ร้อยละ 15 ต่อปีสำหรับรถยนต์ใช้แล้ว และร้อยละ 23 ต่อปีสำหรับรถจักรยานยนต์",
+    "expected_sources": [{"filename": "bot_sns_11_credit_card.pdf", "pages": [1]}],
+    "key_facts": ["10", "15", "23"]
+  },
+  {
+    "id": "q05",
+    "category": "factual",
+    "question": "สำหรับผู้ที่ไม่ได้ประกอบธุรกิจภายใต้การกำกับดูแลของ ธปท. ประมวลกฎหมายแพ่งและพาณิชย์มาตรา 654 ห้ามคิดดอกเบี้ยเกินร้อยละเท่าใดต่อปี?",
+    "expected_answer": "ห้ามมิให้คิดดอกเบี้ยเกินร้อยละ 15 ต่อปี",
+    "expected_sources": [{"filename": "bot_sns_11_credit_card.pdf", "pages": [1]}],
+    "key_facts": ["15", "654"]
+  },
+  {
+    "id": "q06",
+    "category": "factual",
+    "question": "ตามแนวนโยบาย ธปท. เรื่องการบริหารจัดการความเสี่ยงของการใช้งานระบบ AI สามารถจำแนกความเสี่ยงของการใช้งานระบบ AI ออกเป็นกี่ด้าน อะไรบ้าง?",
+    "expected_answer": "จำแนกเป็น 3 ด้าน ได้แก่ (1) ความเสี่ยงด้านข้อมูล (2) ความเสี่ยงด้านการพัฒนาโมเดล และ (3) ความเสี่ยงด้านภัยคุกคามทางไซเบอร์",
+    "expected_sources": [{"filename": "bot_2568_ai_risk_management.pdf", "pages": [5, 6]}],
+    "key_facts": ["3", "ความเสี่ยงด้านข้อมูล", "ความเสี่ยงด้านการพัฒนาโมเดล", "ภัยคุกคามทางไซเบอร์"]
+  },
+  {
+    "id": "q07",
+    "category": "factual",
+    "question": "แนวนโยบายด้าน AI ของ ธปท. ยกตัวอย่างภัยคุกคามทางไซเบอร์รูปแบบใหม่ที่เจาะจงกับระบบ AI อะไรบ้าง?",
+    "expected_answer": "เช่น Prompt injection, Model inversion, Data poisoning และ Adversarial attack",
+    "expected_sources": [{"filename": "bot_2568_ai_risk_management.pdf", "pages": [6]}],
+    "key_facts": ["Prompt injection", "Model inversion", "Data poisoning", "Adversarial attack"]
+  },
+  {
+    "id": "q08",
+    "category": "factual",
+    "question": "หลักการ FEAT ในแนวนโยบายการใช้งานระบบ AI อย่างรับผิดชอบของ ธปท. ประกอบด้วยอะไรบ้าง?",
+    "expected_answer": "ความเป็นธรรม (fairness), มีจริยธรรม (ethics), มีความรับผิดชอบ (accountability) และมีความโปร่งใส (transparency)",
+    "expected_sources": [{"filename": "bot_2568_ai_risk_management.pdf", "pages": [6, 7]}],
+    "key_facts": ["fairness", "ethics", "accountability", "transparency"]
+  },
+  {
+    "id": "q09",
+    "category": "factual",
+    "question": "ในแนวนโยบาย AI ของ ธปท. แตกต่างกันอย่างไรระหว่าง human in the loop และ human over the loop?",
+    "expected_answer": "human in the loop คือมนุษย์มีส่วนร่วมควบคุมหรือตัดสินใจทั้งหมดโดย AI ทำหน้าที่ให้คำแนะนำไม่สามารถตัดสินใจเองได้ ส่วน human over the loop คือ AI ทำงานหรือตัดสินใจได้โดยอัตโนมัติแต่มีมนุษย์กำกับดูแลและสามารถเข้าควบคุมหรือระงับการทำงานได้เมื่อพบความผิดพลาด",
+    "expected_sources": [{"filename": "bot_2568_ai_risk_management.pdf", "pages": [8]}],
+    "key_facts": ["human in the loop", "human over the loop"]
+  },
+  {
+    "id": "q10",
+    "category": "factual",
+    "question": "ตามแนวนโยบาย AI ของ ธปท. การลดความเสี่ยงจากการที่ Generative AI ให้ข้อมูลเท็จ (hallucination) แนะนำให้ใช้เทคนิคใด?",
+    "expected_answer": "แนะนำให้ใช้เทคนิค retrieval-augmented generation (RAG) เพื่ออ้างอิงฐานความรู้ที่เชื่อถือได้ หรือการทำ prompt engineering",
+    "expected_sources": [{"filename": "bot_2568_ai_risk_management.pdf", "pages": [10]}],
+    "key_facts": ["retrieval-augmented generation", "prompt engineering"]
+  },
+  {
+    "id": "q11",
+    "category": "table",
+    "question": "ตามคำถาม-คำตอบแนบท้ายแนวนโยบาย AI ของ ธปท. ระบบอัตโนมัติแบบใดบ้างที่ไม่ครอบคลุมตามนิยามระบบ AI ในแนวนโยบายนี้?",
+    "expected_answer": "ระบบอัตโนมัติที่มนุษย์เป็นผู้กำหนดขั้นตอนการทำงาน เช่น Robotic Process Automation (RPA), condition matching หรือ automated script",
+    "expected_sources": [{"filename": "bot_2568_ai_risk_management.pdf", "pages": [12]}],
+    "key_facts": ["RPA", "condition matching", "automated script"]
+  },
+  {
+    "id": "q12",
+    "category": "factual",
+    "question": "ตามประกาศ ธปท. ที่ 4/2568 เรื่อง Mobile Banking Security สถาบันการเงินต้องยืนยันตัวตนด้วยเทคโนโลยีเปรียบเทียบใบหน้า (face comparison) ในกรณีใดบ้าง?",
+    "expected_answer": "(1) โอนเงินแต่ละครั้งตั้งแต่ 50,000 บาทขึ้นไป (2) โอนเงินมูลค่ารวมกันครบทุก 200,000 บาทใน 1 วัน หรือ (3) ปรับเพิ่มวงเงินโอนต่อวันให้โอนได้ตั้งแต่ 50,000 บาทขึ้นไป",
+    "expected_sources": [{"filename": "bot_4_2568_mobile_banking_security.pdf", "pages": [4]}],
+    "key_facts": ["50,000", "200,000"]
+  },
+  {
+    "id": "q13",
+    "category": "factual",
+    "question": "ประกาศ ธปท. ที่ 4/2568 กำหนดวงเงินถอนหรือโอนเงินผ่าน Mobile Banking สำหรับผู้ใช้บริการที่อายุต่ำกว่า 15 ปี ไม่เกินวันละกี่บาท?",
+    "expected_answer": "ไม่เกิน 50,000 บาทต่อวัน",
+    "expected_sources": [{"filename": "bot_4_2568_mobile_banking_security.pdf", "pages": [5]}],
+    "key_facts": ["15", "50,000"]
+  },
+  {
+    "id": "q14",
+    "category": "factual",
+    "question": "กรณีสถาบันการเงินให้บริการ Mobile Banking บนอุปกรณ์ที่ใช้ระบบปฏิบัติการที่มีความเสี่ยงตามที่ TB-CERT กำหนด ต้องจำกัดวงเงินโอนเงินไม่เกินวันละกี่บาท?",
+    "expected_answer": "ต้องแจ้งเตือนความเสี่ยงและจำกัดวงเงินการทำธุรกรรมโอนเงินได้ไม่เกินวันละ 5,000 บาท",
+    "expected_sources": [{"filename": "bot_4_2568_mobile_banking_security.pdf", "pages": [7]}],
+    "key_facts": ["5,000", "TB-CERT"]
+  },
+  {
+    "id": "q15",
+    "category": "factual",
+    "question": "หากสถาบันการเงินยื่นขอผ่อนผันการปฏิบัติตามหลักเกณฑ์ประกาศ ธปท. ที่ 4/2568 ธปท. จะพิจารณาให้แล้วเสร็จภายในกี่วันทำการ?",
+    "expected_answer": "ภายใน 30 วันทำการ นับแต่วันที่ได้รับคำขอและเอกสารถูกต้องครบถ้วน",
+    "expected_sources": [{"filename": "bot_4_2568_mobile_banking_security.pdf", "pages": [7]}],
+    "key_facts": ["30"]
+  },
+  {
+    "id": "q16",
+    "category": "table",
+    "question": "ตามคำถาม-คำตอบแนบท้ายประกาศ ธปท. ที่ 4/2568 ขอบเขตการงดเว้นการแนบลิงก์ผ่าน SMS และอีเมลครอบคลุมลิงก์ประเภทใดบ้าง?",
+    "expected_answer": "ครอบคลุมลิงก์ทุกประเภท เช่น URL, ข้อความลักษณะ URL ที่คลิกไม่ได้, รูปภาพที่มีข้อความลักษณะ URL, clickable image links และลิงก์ในลักษณะ QR code",
+    "expected_sources": [{"filename": "bot_4_2568_mobile_banking_security.pdf", "pages": [9]}],
+    "key_facts": ["URL", "QR code"]
+  },
+  {
+    "id": "q17",
+    "category": "factual",
+    "question": "ตามประกาศ ธปท. ที่ 42/2568 เรื่อง Related Lending ห้ามสถาบันการเงินทำธุรกรรมให้สินเชื่อหรือลงทุนกับผู้ถือหุ้นรายใหญ่แต่ละรายเกินอัตราส่วนเท่าใด?",
+    "expected_answer": "ห้ามเกินร้อยละ 5 ของเงินกองทุนของสถาบันการเงิน หรือเกินร้อยละ 25 ของหนี้สินทั้งหมดของผู้ถือหุ้นรายใหญ่หรือกิจการที่มีผลประโยชน์เกี่ยวข้อง แล้วแต่จำนวนใดจะต่ำกว่า",
+    "expected_sources": [{"filename": "bot_42_2568_related_lending.pdf", "pages": [5]}],
+    "key_facts": ["5", "25"]
+  },
+  {
+    "id": "q18",
+    "category": "factual",
+    "question": "ตามประกาศ ธปท. ที่ 42/2568 สถาบันการเงินต้องติดตามและควบคุมการทำธุรกรรมกับบุคคลที่เคยเป็นผู้ถือหุ้นรายใหญ่ต่อเนื่องไปอีกอย่างน้อยกี่ปี?",
+    "expected_answer": "ต่อเนื่องไปอีกเป็นระยะเวลาไม่น้อยกว่า 3 ปี นับแต่วันที่มีการลดสัดส่วนการถือหุ้นลงจนไม่เป็นผู้ถือหุ้นรายใหญ่",
+    "expected_sources": [{"filename": "bot_42_2568_related_lending.pdf", "pages": [8]}],
+    "key_facts": ["3 ปี"]
+  },
+  {
+    "id": "q19",
+    "category": "factual",
+    "question": "การอนุมัติธุรกรรมกับผู้ถือหุ้นรายใหญ่ตามประกาศ ธปท. ที่ 42/2568 ต้องใช้มติของคณะกรรมการสถาบันการเงินในลักษณะใด?",
+    "expected_answer": "ต้องได้รับอนุมัติจากคณะกรรมการของสถาบันการเงินด้วยมติเป็นเอกฉันท์ และห้ามกรรมการที่มีผลประโยชน์เกี่ยวข้องเข้าร่วมพิจารณาอนุมัติ",
+    "expected_sources": [{"filename": "bot_42_2568_related_lending.pdf", "pages": [7, 8]}],
+    "key_facts": ["เอกฉันท์"]
+  },
+  {
+    "id": "q20",
+    "category": "factual",
+    "question": "ตามหลักเกณฑ์ Responsible Lending ของ ธปท. ลูกหนี้ที่เป็นหนี้เรื้อรัง (severe PD) ต้องมีลักษณะการชำระดอกเบี้ยและรายได้ต่อเดือนอย่างไร?",
+    "expected_answer": "จ่ายชำระดอกเบี้ยรวมมากกว่าเงินต้นรวมในช่วงย้อนหลัง 5 ปี และมีรายได้ต่อเดือนน้อยกว่า 20,000 บาทสำหรับลูกหนี้สถาบันการเงินหรือบริษัทในกลุ่มธุรกิจทางการเงิน หรือน้อยกว่า 10,000 บาทสำหรับผู้ประกอบธุรกิจสินเชื่อส่วนบุคคลที่มิใช่บริษัทในกลุ่มธุรกิจทางการเงิน",
+    "expected_sources": [{"filename": "bot_responsible_lending_circular.pdf", "pages": [31]}],
+    "key_facts": ["5 ปี", "20,000", "10,000"]
+  },
+  {
+    "id": "q21",
+    "category": "factual",
+    "question": "มาตรการแก้หนี้เรื้อรัง (opt-in) สำหรับลูกหนี้ severe PD ตามประกาศ Responsible Lending กำหนดเพดานอัตราดอกเบี้ยที่แท้จริงและระยะเวลาชำระหนี้ไว้อย่างไร?",
+    "expected_answer": "อัตราดอกเบี้ยที่แท้จริงต้องไม่เกินร้อยละ 15 ต่อปี และระยะเวลาชำระหนี้ตามสัญญาเปลี่ยนแปลงเงื่อนไขต้องไม่เกิน 7 ปี",
+    "expected_sources": [{"filename": "bot_responsible_lending_circular.pdf", "pages": [34, 35]}],
+    "key_facts": ["15", "7 ปี"]
+  },
+  {
+    "id": "q22",
+    "category": "factual",
+    "question": "การปรับปรุงโครงสร้างหนี้แบบ Pre-emptive DR และ TDR ตามประกาศ Responsible Lending ต่างกันอย่างไรในเรื่องระยะเวลาค้างชำระ?",
+    "expected_answer": "Pre-emptive DR เป็นการปรับปรุงโครงสร้างหนี้ของลูกหนี้ที่ไม่ค้างชำระหรือค้างชำระไม่เกินกว่า 90 วันหรือ 3 เดือน ส่วน TDR เป็นการปรับปรุงโครงสร้างหนี้ของลูกหนี้ที่ค้างชำระเงินต้นหรือดอกเบี้ยเกินกว่า 90 วันหรือ 3 เดือน",
+    "expected_sources": [{"filename": "bot_responsible_lending_circular.pdf", "pages": [6, 7, 38, 39]}],
+    "key_facts": ["90 วัน", "Pre-emptive DR", "TDR"]
+  },
+  {
+    "id": "q23",
+    "category": "factual",
+    "question": "ตามเอกสารแนบ 7 ของประกาศ Responsible Lending ผู้ให้บริการสามารถเรียกเก็บค่าธรรมเนียมการปรับปรุงโครงสร้างหนี้ได้หรือไม่?",
+    "expected_answer": "ต้องไม่เรียกเก็บค่าธรรมเนียมการปรับปรุงโครงสร้างหนี้ ยกเว้นกรณีจำเป็นต้องจัดให้มีการประเมินราคาหลักประกันเพิ่มเติมเพื่อใช้ประกอบการพิจารณากำหนดเงื่อนไข โดยต้องเรียกเก็บอย่างเหมาะสมตามต้นทุนจริง",
+    "expected_sources": [{"filename": "bot_responsible_lending_circular.pdf", "pages": [38]}],
+    "key_facts": ["ไม่เรียกเก็บ", "ประเมินราคาหลักประกัน"]
+  },
+  {
+    "id": "q24",
+    "category": "table",
+    "question": "บัญชีเงินฝากออมทรัพย์ SCB แบบมีสมุดคู่ฝาก และแบบไม่มีสมุดคู่ฝาก (E Passbook) มีอัตราดอกเบี้ยต่อปีเท่าไร และเปิดบัญชีขั้นต่ำกี่บาท?",
+    "expected_answer": "แบบมีสมุดคู่ฝากอัตราดอกเบี้ย 0.25% ต่อปี แบบไม่มีสมุดคู่ฝาก (E Passbook) 0.45% ต่อปี เปิดบัญชีขั้นต่ำ 500 บาท",
+    "expected_sources": [{"filename": "scb_savings_sales_sheet.pdf", "pages": [1]}],
+    "key_facts": ["0.25%", "0.45%", "500"]
+  },
+  {
+    "id": "q25",
+    "category": "table",
+    "question": "บัญชีเงินฝากออมทรัพย์ SCB จ่ายดอกเบี้ยปีละกี่ครั้ง วันที่เท่าไรบ้าง และเก็บค่ารักษาบัญชีในเงื่อนไขใด?",
+    "expected_answer": "จ่ายดอกเบี้ยปีละ 2 ครั้ง ทุกวันที่ 25 มิถุนายน และ 25 ธันวาคม และคิดค่ารักษาบัญชี 20 บาทต่อเดือน เมื่อไม่เคลื่อนไหวติดต่อกันเกินกว่า 1 ปีและมียอดคงเหลือน้อยกว่าหรือเท่ากับ 2,000 บาท",
+    "expected_sources": [{"filename": "scb_savings_sales_sheet.pdf", "pages": [1, 2]}],
+    "key_facts": ["25 มิถุนายน", "25 ธันวาคม", "20 บาท", "2,000"]
+  },
+  {
+    "id": "q26",
+    "category": "table",
+    "question": "หากปิดบัญชีเงินฝากออมทรัพย์ SCB ภายใน 30 วันนับจากวันที่เปิดบัญชี มีค่าธรรมเนียมกี่บาท?",
+    "expected_answer": "ค่าธรรมเนียม 50 บาทต่อบัญชี",
+    "expected_sources": [{"filename": "scb_savings_sales_sheet.pdf", "pages": [2]}],
+    "key_facts": ["50 บาท", "30 วัน"]
+  },
+  {
+    "id": "q27",
+    "category": "table",
+    "question": "บัญชีเงินฝากประจำ SCB ระยะเวลา 1 เดือน กับ 3–36 เดือน กำหนดยอดเงินเปิดบัญชีขั้นต่ำเท่าไร?",
+    "expected_answer": "เงินฝากประจำ 1 เดือน เปิดบัญชีขั้นต่ำ 5,000,000 บาท ส่วนเงินฝากประจำ 3, 6, 9, 12, 24 และ 36 เดือน เปิดบัญชีขั้นต่ำ 1,000 บาท",
+    "expected_sources": [{"filename": "scb_fixed_deposit_sales_sheet.pdf", "pages": [1, 2]}],
+    "key_facts": ["5,000,000", "1,000"]
+  },
+  {
+    "id": "q28",
+    "category": "table",
+    "question": "อัตราดอกเบี้ยเงินฝากประจำ SCB ระยะเวลา 12 เดือน และ 24 เดือน แบบ E Passbook อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+    "expected_answer": "แบบ E Passbook ระยะเวลา 12 เดือน อัตราดอกเบี้ย 0.85% ต่อปี และระยะเวลา 24 เดือน อัตราดอกเบี้ย 1.00% ต่อปี",
+    "expected_sources": [{"filename": "scb_fixed_deposit_sales_sheet.pdf", "pages": [1]}],
+    "key_facts": ["0.85%", "1.00%"]
+  },
+  {
+    "id": "q29",
+    "category": "table",
+    "question": "กรณีถอนเงินฝากประจำ SCB ก่อนครบกำหนดเวลาการฝาก ธนาคารมีเงื่อนไขการจ่ายดอกเบี้ยอย่างไร?",
+    "expected_answer": "หากระยะเวลาการฝากไม่ถึง 3 เดือน ธนาคารจะไม่จ่ายดอกเบี้ย แต่หากฝากตั้งแต่ 3 เดือนขึ้นไปแต่ไม่ครบกำหนด จะจ่ายดอกเบี้ยในอัตราต่ำสุดของเงินฝากออมทรัพย์สำหรับลูกค้าประเภทเดียวกัน ณ วันฝาก หักภาษี ณ ที่จ่ายและไม่ทบต้น",
+    "expected_sources": [{"filename": "scb_fixed_deposit_sales_sheet.pdf", "pages": [2]}],
+    "key_facts": ["ไม่ถึง 3 เดือน", "ไม่จ่ายดอกเบี้ย"]
+  },
+  {
+    "id": "q30",
+    "category": "table",
+    "question": "บัตรเดบิต SCB LET'S EXTRA PLUS มีค่าธรรมเนียมรายปีรวมเท่าไร และแบ่งออกเป็นค่าอะไรบ้าง?",
+    "expected_answer": "รวมค่าธรรมเนียมบัตรรายปี 999 บาท ประกอบด้วยค่าธรรมเนียมรายปี 200 บาท ค่าเบี้ยประกันภัยรายปี 500 บาท และต้นทุนการดำเนินการของธนาคาร 299 บาท",
+    "expected_sources": [{"filename": "scb_debit_lets_sales_sheet.pdf", "pages": [1]}],
+    "key_facts": ["999", "200", "500", "299"]
+  },
+  {
+    "id": "q31",
+    "category": "table",
+    "question": "บัตรเดบิต SCB LET'S EXTRA PLUS ให้ความคุ้มครองค่ารักษาพยาบาลจากอุบัติเหตุสูงสุดครั้งละกี่บาท และรับประกันภัยโดยบริษัทใด?",
+    "expected_answer": "ค่ารักษาพยาบาลจากอุบัติเหตุจ่ายตามจริงสูงสุดไม่เกิน 15,000 บาทต่ออุบัติเหตุแต่ละครั้ง รับประกันภัยโดยบริษัท เทเวศประกันภัย จำกัด (มหาชน)",
+    "expected_sources": [{"filename": "scb_debit_lets_sales_sheet.pdf", "pages": [3, 4]}],
+    "key_facts": ["15,000", "เทเวศประกันภัย"]
+  },
+  {
+    "id": "q32",
+    "category": "table",
+    "question": "หากบัตรเดบิต SCB LET'S EXTRA PLUS สูญหาย เจ้าของบัตรต้องรับผิดชอบความเสียหายหลังแจ้งอายัดบัตรนานเท่าใด?",
+    "expected_answer": "ต้องรับผิดชอบความเสียหายที่เกิดขึ้นจากการใช้บัตรหลังบัตรหายจนถึงเวลาไม่เกิน 5 นาที หลังจากแจ้งอายัดบัตรกับธนาคาร",
+    "expected_sources": [{"filename": "scb_debit_lets_sales_sheet.pdf", "pages": [3]}],
+    "key_facts": ["5 นาที"]
+  },
+  {
+    "id": "q33",
+    "category": "table",
+    "question": "แอปพลิเคชัน SCB PLANET PLUS กำหนดยอดเงินขั้นต่ำและสูงสุดในการเติมเงิน และยอดเงินคงเหลือสูงสุดในวอลเล็ตเท่าไร?",
+    "expected_answer": "เติมเงินขั้นต่ำไม่น้อยกว่า 200 บาทต่อครั้ง สูงสุดไม่เกิน 30,000 บาทต่อครั้ง และไม่เกิน 50,000 บาทต่อวัน โดยยอดเงินคงเหลือสูงสุดในวอลเล็ตแต่ละขณะไม่เกิน 500,000 บาท",
+    "expected_sources": [{"filename": "scb_planet_plus_sales_sheet.pdf", "pages": [2]}],
+    "key_facts": ["200", "30,000", "50,000", "500,000"]
+  },
+  {
+    "id": "q34",
+    "category": "table",
+    "question": "การสมัครใช้บริการ SCB PLANET PLUS ต้องมีอายุขั้นต่ำกี่ปี และชำระเงินต่างประเทศได้กี่ประเทศ?",
+    "expected_answer": "ผู้สมัครต้องมีสัญชาติไทย อายุตั้งแต่ 15 ปีขึ้นไป และสามารถชำระเงินผ่านสัญลักษณ์ Alipay+ ได้ 60 ประเทศ",
+    "expected_sources": [{"filename": "scb_planet_plus_sales_sheet.pdf", "pages": [1]}],
+    "key_facts": ["15 ปี", "60 ประเทศ"]
+  },
+  {
+    "id": "q35",
+    "category": "table",
+    "question": "บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ของ SCB รับฝากทั้งหมดกี่สกุลเงิน และได้รับการคุ้มครองจากสถาบันคุ้มครองเงินฝากหรือไม่?",
+    "expected_answer": "รับฝากทั้งหมด 14 สกุลเงินหลัก และบัญชี FCD ไม่ได้รับความคุ้มครองเงินต้นและดอกเบี้ยจากสถาบันคุ้มครองเงินฝาก",
+    "expected_sources": [{"filename": "scb_fcd_sales_sheet.pdf", "pages": [1, 4, 7]}],
+    "key_facts": ["14", "ไม่ได้รับความคุ้มครอง"]
+  },
+  {
+    "id": "q36",
+    "category": "table",
+    "question": "การฝากธนบัตรเงินตราต่างประเทศเข้าบัญชี FCD ของ SCB จำกัดวงเงินสูงสุดไม่เกินวันละเท่าไร และหักภาษี ณ ที่จ่ายดอกเบี้ยสำหรับบุคคลธรรมดากี่เปอร์เซ็นต์?",
+    "expected_answer": "ฝากธนบัตรเงินตราต่างประเทศได้ไม่เกินวันละ 15,000 USD หรือเทียบเท่าต่อราย และหักภาษี ณ ที่จ่ายดอกเบี้ย 15% สำหรับบุคคลธรรมดาและชาวต่างชาติ",
+    "expected_sources": [{"filename": "scb_fcd_sales_sheet.pdf", "pages": [2, 5, 6]}],
+    "key_facts": ["15,000 USD", "15"]
+  },
+  {
+    "id": "q37",
+    "category": "multi_hop",
+    "question": "การคำนวณดอกเบี้ยเงินฝากของบัญชีออมทรัพย์ SCB กับบัญชี FCD ของ SCB ใช้ฐานจำนวนวันต่อปีต่างกันอย่างไร?",
+    "expected_answer": "บัญชีออมทรัพย์ SCB ใช้ฐาน 365 วันต่อปี ส่วนบัญชี FCD ใช้ฐาน 360 วันต่อปี ยกเว้นสกุลเงิน GBP, HKD, SGD, NZD, IDR และ MYR ที่ใช้ฐาน 365 วันต่อปี",
+    "expected_sources": [
+      {"filename": "scb_savings_sales_sheet.pdf", "pages": [1]},
+      {"filename": "scb_fcd_sales_sheet.pdf", "pages": [3]}
+    ],
+    "key_facts": ["365", "360"]
+  },
+  {
+    "id": "q38",
+    "category": "unanswerable",
+    "question": "อัตราภาษีเงินได้จากกำไรการขายคริปโทเคอร์เรนซี (Capital Gains Tax) ในประเทศไทยปี 2569 อยู่ที่กี่เปอร์เซ็นต์?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q39",
+    "category": "unanswerable",
+    "question": "รายได้รวมและกำไรสุทธิประจำปี 2568 ของบริษัท ปตท. จำกัด (มหาชน) (PTT) อยู่ที่กี่ล้านบาท?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q40",
+    "category": "unanswerable",
+    "question": "อัตราดอกเบี้ยสินเชื่อบ้าน (Home Loan) คงที่ 3 ปีแรกของธนาคารกสิกรไทยอยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q41",
+    "category": "unanswerable",
+    "question": "เงื่อนไขการลดหย่อนภาษีของกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) สามารถหักลดหย่อนได้สูงสุดกี่บาทต่อปี?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q42",
+    "category": "unanswerable",
+    "question": "อัตราดอกเบี้ยนโยบาย (Policy Rate) ของคณะกรรมการนโยบายการเงิน (กนง.) ล่าสุดในเดือนธันวาคม 2569 อยู่ที่เท่าไร?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q43",
+    "category": "unanswerable",
+    "question": "เกณฑ์การวางหลักประกันขั้นต้น (Initial Margin) สำหรับการซื้อขายสัญญาซื้อขายล่วงหน้า SET50 Index Futures ในตลาด TFEX คือเท่าไร?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q44",
+    "category": "unanswerable",
+    "question": "ค่าธรรมเนียมการจัดการ (Management Fee) ของกองทุนรวมดัชนี S&P 500 ETF (VOO) อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  },
+  {
+    "id": "q45",
+    "category": "unanswerable",
+    "question": "ราคาทองคำแท่งรับซื้อและขายออกของสมาคมค้าทองคำวันนี้บาทละเท่าไร?",
+    "expected_answer": "ไม่พบข้อมูลในเอกสาร",
+    "expected_sources": [],
+    "key_facts": []
+  }
+]

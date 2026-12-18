@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local model cache / HuggingFace
+.cache/
+
+# Large generated outputs (keep raw PDFs list & eval reports tracked)
+data/processed/
+eval/results/*.tmp.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
