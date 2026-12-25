@@ -10,6 +10,9 @@ import pymupdf
 
 from thai_fin_rag.ingestion.thai_text import normalize_thai_text
 
+# (line number, character, center x, center y)
+_PageChar = tuple[int, str, float, float]
+
 
 @dataclass
 class ExtractedTable:
@@ -33,6 +36,61 @@ class ParsedDocument:
     title: str
     total_pages: int
     pages: list[ExtractedPage]
+
+
+def _page_chars(page: pymupdf.Page) -> list[_PageChar]:
+    """List every character on a page with its line number and center point."""
+    chars: list[_PageChar] = []
+    line_no = 0
+    for block in page.get_text("rawdict")["blocks"]:
+        for line in block.get("lines", []):
+            line_no += 1
+            for span in line["spans"]:
+                for ch in span["chars"]:
+                    x0, y0, x1, y1 = ch["bbox"]
+                    chars.append((line_no, ch["c"], (x0 + x1) / 2, (y0 + y1) / 2))
+    return chars
+
+
+def _text_in_bbox(chars: list[_PageChar], bbox: tuple[float, float, float, float]) -> str:
+    """Join the characters centered inside a bbox, keeping PyMuPDF's reading order."""
+    x0, y0, x1, y1 = bbox
+    parts: list[str] = []
+    prev_line: int | None = None
+    for line_no, char, cx, cy in chars:
+        if x0 <= cx < x1 and y0 <= cy < y1:
+            if prev_line is not None and line_no != prev_line:
+                parts.append("\n")
+            parts.append(char)
+            prev_line = line_no
+    return "".join(parts).strip()
+
+
+def _same_coordinates(fitz_page: pymupdf.Page) -> bool:
+    """PyMuPDF and pdfplumber coordinates only line up on unrotated, uncropped pages."""
+    return fitz_page.rotation == 0 and fitz_page.cropbox == fitz_page.mediabox
+
+
+def _extract_table_rows(
+    table: pdfplumber.table.Table,
+    chars: list[_PageChar] | None,
+) -> list[list[str | None]]:
+    """Read table cells using pdfplumber's grid but PyMuPDF's characters.
+
+    pdfplumber orders characters by x position, which scrambles Thai vowels and tone
+    marks drawn above or below a consonant ("บัตร" -> "บตั ร"). Falls back to
+    pdfplumber's own text when no PyMuPDF characters are available for a cell.
+    """
+    rows = table.extract()
+    if not chars:
+        return rows
+    return [
+        [
+            (_text_in_bbox(chars, bbox) or text) if bbox is not None else text
+            for text, bbox in zip(row, grid_row.cells, strict=True)
+        ]
+        for row, grid_row in zip(rows, table.rows, strict=True)
+    ]
 
 
 def _clean_cell(cell: str | None) -> str:
@@ -130,8 +188,11 @@ def parse_pdf(pdf_path: Path) -> ParsedDocument:
                     "join_tolerance": 3,
                 }
             )
+            page_chars = (
+                _page_chars(fitz_page) if found_tables and _same_coordinates(fitz_page) else None
+            )
             for tbl in found_tables:
-                raw_rows = tbl.extract()
+                raw_rows = _extract_table_rows(tbl, page_chars)
                 if not raw_rows:
                     continue
                 md = _table_to_markdown(raw_rows)

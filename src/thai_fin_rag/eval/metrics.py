@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 import numpy as np
 from pydantic import BaseModel, Field
 
 from thai_fin_rag.generation.schemas import NOT_FOUND_ANSWER, RAGResponse
+from thai_fin_rag.ingestion.thai_text import normalize_thai_text
 from thai_fin_rag.retrieval.models import RetrievedChunk
 
 
@@ -58,6 +60,45 @@ def compute_mrr(
         if any(_chunk_matches_source(chunk, src) for src in expected_sources):
             return 1.0 / rank
     return 0.0
+
+
+def _compact(text: str) -> str:
+    """Drop whitespace (PDF line breaks) except between digits, so numbers stay separate."""
+    text = re.sub(r"(?<=\d)\s+(?=\d)", "\x00", normalize_thai_text(text).lower())
+    return re.sub(r"\s+", "", text).replace("\x00", " ")
+
+
+def _contains_fact(compact_text: str, fact: str) -> bool:
+    """Match a key fact without letting "15" match inside "15,000" or "2.15"."""
+    needle = _compact(fact)
+    pattern = re.escape(needle)
+    if needle[:1].isdigit():
+        pattern = r"(?<!\d)(?<!\d[.,])" + pattern
+    if needle[-1:].isdigit():
+        pattern += r"(?!\d)(?![.,]\d)"
+    return re.search(pattern, compact_text) is not None
+
+
+def compute_fact_recall_at_k(
+    retrieved: list[RetrievedChunk],
+    expected_sources: list[ExpectedSource],
+    key_facts: list[str],
+    k: int = 5,
+) -> float | None:
+    """Share of key facts present in the top-k chunks taken from the expected pages.
+
+    Recall@K only checks that the right page was hit, so it still reports 1.0 when the
+    chunk holding the actual answer was missed. Returns None when there is nothing to check.
+    """
+    if not key_facts or not expected_sources:
+        return None
+    texts = [
+        _compact(chunk.content)
+        for chunk in retrieved[:k]
+        if any(_chunk_matches_source(chunk, src) for src in expected_sources)
+    ]
+    hits = sum(1 for fact in key_facts if any(_contains_fact(t, fact) for t in texts))
+    return hits / len(key_facts)
 
 
 def compute_citation_hit(

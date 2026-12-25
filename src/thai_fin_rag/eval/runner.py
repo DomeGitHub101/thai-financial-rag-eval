@@ -18,6 +18,7 @@ from thai_fin_rag.eval.judge import FaithfulnessJudge, build_faithfulness_judge
 from thai_fin_rag.eval.metrics import (
     GoldenItem,
     compute_citation_hit,
+    compute_fact_recall_at_k,
     compute_guardrail_correct,
     compute_mrr,
     compute_percentile_ms,
@@ -49,6 +50,7 @@ class ModeBenchmarkSummary:
     p95_retrieval_ms: float
     p50_e2e_ms: float | None
     p95_e2e_ms: float | None
+    fact_recall_at_5: float | None = None
 
 
 def load_golden_set(path: Path) -> list[GoldenItem]:
@@ -107,9 +109,13 @@ def evaluate_mode(
 
         recall = None
         mrr = None
+        fact_recall = None
         if not is_unanswerable:
             recall = compute_recall_at_k(chunks, item.expected_sources, k=top_k)
             mrr = compute_mrr(chunks, item.expected_sources, k=top_k)
+            fact_recall = compute_fact_recall_at_k(
+                chunks, item.expected_sources, item.key_facts, k=top_k
+            )
 
         faith_score = None
         cite_hit = None
@@ -137,6 +143,7 @@ def evaluate_mode(
             "question": item.question,
             "recall_at_5": recall,
             "mrr_at_5": mrr,
+            "fact_recall_at_5": fact_recall,
             "faithfulness": faith_score,
             "citation_hit": cite_hit,
             "unanswerable_refused": refusal_ok,
@@ -165,6 +172,9 @@ def evaluate_mode(
 
     recalls = [x["recall_at_5"] for x in per_item_logs if x["recall_at_5"] is not None]
     mrrs = [x["mrr_at_5"] for x in per_item_logs if x["mrr_at_5"] is not None]
+    fact_recalls = [
+        x["fact_recall_at_5"] for x in per_item_logs if x.get("fact_recall_at_5") is not None
+    ]
     retrieval_latencies = [x["retrieval_ms"] for x in per_item_logs]
     e2e_latencies = [x["e2e_ms"] for x in per_item_logs if x["e2e_ms"] is not None]
     faithfulness_scores = [x["faithfulness"] for x in per_item_logs if x["faithfulness"] is not None]
@@ -200,6 +210,7 @@ def evaluate_mode(
         p95_retrieval_ms=compute_percentile_ms(retrieval_latencies, 95),
         p50_e2e_ms=compute_percentile_ms(e2e_latencies, 50) if e2e_latencies else None,
         p95_e2e_ms=compute_percentile_ms(e2e_latencies, 95) if e2e_latencies else None,
+        fact_recall_at_5=_avg(fact_recalls) if fact_recalls else None,
     )
     return summary, per_item_logs
 
@@ -296,6 +307,7 @@ def run_benchmark(
     table.add_column("Mode", style="cyan")
     table.add_column("Recall@5", justify="right", style="green")
     table.add_column("MRR@5", justify="right")
+    table.add_column("Facts@5", justify="right")
     table.add_column("Faithfulness", justify="right")
     table.add_column("Refusal Acc", justify="right")
     table.add_column("Ret p95 (ms)", justify="right")
@@ -306,6 +318,7 @@ def run_benchmark(
             s.mode,
             f"{s.recall_at_5 * 100:.1f}%",
             f"{s.mrr_at_5 * 100:.1f}%",
+            f"{s.fact_recall_at_5 * 100:.1f}%" if s.fact_recall_at_5 is not None else "N/A",
             f"{s.faithfulness * 100:.1f}%" if s.faithfulness is not None else "N/A",
             f"{s.unanswerable_refusal_rate * 100:.1f}%" if s.unanswerable_refusal_rate is not None else "N/A",
             f"{s.p95_retrieval_ms:.1f}",
