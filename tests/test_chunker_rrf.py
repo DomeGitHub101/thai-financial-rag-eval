@@ -1,6 +1,10 @@
 """Unit tests for table-preserving chunking and Reciprocal Rank Fusion."""
 
-from thai_fin_rag.ingestion.chunker import chunk_document
+from thai_fin_rag.ingestion.chunker import (
+    _split_text_by_clause,
+    _split_text_recursive,
+    chunk_document,
+)
 from thai_fin_rag.ingestion.pdf_parser import ExtractedPage, ExtractedTable, ParsedDocument
 from thai_fin_rag.retrieval.models import RetrievedChunk
 from thai_fin_rag.retrieval.rrf import reciprocal_rank_fusion
@@ -43,6 +47,33 @@ def test_chunk_document_preserves_page_and_splits_large_table_with_header() -> N
         assert tc.page_number == 1
         assert tc.content.startswith("| สินเชื่อ | เพดานดอกเบี้ย |")
         assert tc.tokenized_content != ""
+
+
+def test_clause_split_keeps_short_list_with_its_heading() -> None:
+    filler = "(3) จำกัดการใช้งานเพียง 1 บัญชี " + "รายละเอียด " * 25
+    heading = "(4) ต้องยืนยันตัวตนโดยเปรียบเทียบใบหน้า ในกรณีดังต่อไปนี้"
+    items = ["(4.1) โอนครั้งละตั้งแต่ 50,000 บาท", "(4.2) โอนรวมกันครบทุก 200,000 บาท"]
+    chunks = _split_text_by_clause("\n\n".join([filler, heading, *items]), 350, 40)
+    assert [c for c in chunks if heading in c and all(i in c for i in items)]
+
+
+def test_clause_split_repeats_heading_when_list_is_too_long() -> None:
+    heading = "(4) ต้องยืนยันตัวตนโดยเปรียบเทียบใบหน้า ในกรณีดังต่อไปนี้"
+    items = [f"(4.{i}) กรณีที่ {i} " + "เงื่อนไข " * 12 for i in range(1, 9)]
+    text = "\n\n".join(["5.3 การป้องกัน", heading, *items, "(5) ข้อถัดไป"])
+    chunks = _split_text_by_clause(text, 300, 40)
+    assert len(chunks) > 2
+    for item in items:
+        assert [c for c in chunks if item.strip() in c and heading in c and "5.3 การป้องกัน" in c]
+    # Siblings do not inherit the previous clause as if it were their parent
+    last = next(c for c in chunks if "(5) ข้อถัดไป" in c)
+    if heading in last:
+        assert "(4.8)" in last
+
+
+def test_clause_split_leaves_unnumbered_text_unchanged() -> None:
+    text = "ข้อความทั่วไปที่ไม่มีเลขข้อ\n1.5 เท่าของรายได้ " * 40
+    assert _split_text_by_clause(text, 300, 40) == _split_text_recursive(text, 300, 40)
 
 
 def test_rrf_boosts_documents_present_in_both_rankings() -> None:

@@ -6,6 +6,7 @@ from thai_fin_rag.eval.judge import LexicalFaithfulnessJudge
 from thai_fin_rag.eval.metrics import (
     ExpectedSource,
     compute_citation_hit,
+    compute_fact_recall_at_k,
     compute_guardrail_correct,
     compute_mrr,
     compute_percentile_ms,
@@ -31,6 +32,25 @@ def test_recall_and_mrr_metrics() -> None:
     assert compute_recall_at_k(chunks, expected, k=5) == 1.0
     assert compute_mrr(chunks, expected, k=5) == 0.5
     assert compute_recall_at_k(chunks, expected, k=1) == 0.0
+
+
+def test_fact_recall_needs_the_answer_text_not_just_the_page() -> None:
+    def chunk(cid: int, text: str, page: int = 4) -> RetrievedChunk:
+        return RetrievedChunk(
+            chunk_id=cid, filename="b.pdf", page_number=page, chunk_index=cid, content=text, score=0.9
+        )
+
+    expected = [ExpectedSource(filename="b.pdf", pages=[4])]
+    facts = ["50,000", "200,000"]
+    heading_only = [chunk(1, "ต้องเปรียบเทียบใบหน้า")]
+    assert compute_recall_at_k(heading_only, expected) == 1.0
+    assert compute_fact_recall_at_k(heading_only, expected, facts) == 0.0
+    answer = [chunk(2, "ตั้งแต่ 50,000 บาท หรือ\nครบทุก 200,000 บาท")]
+    assert compute_fact_recall_at_k(answer, expected, facts) == 1.0
+    # Wrong page, partial numbers and items without key facts do not count
+    assert compute_fact_recall_at_k([chunk(3, "50,000", page=9)], expected, facts) == 0.0
+    assert compute_fact_recall_at_k([chunk(4, "15,000 บาท")], expected, ["15"]) == 0.0
+    assert compute_fact_recall_at_k(answer, expected, []) is None
 
 
 def test_guardrail_and_citation_metrics() -> None:
