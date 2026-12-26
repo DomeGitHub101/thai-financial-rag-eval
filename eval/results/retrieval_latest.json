@@ -1,0 +1,6092 @@
+{
+  "golden_set": "eval\\golden_set.json",
+  "markdown_table": "| Pipeline Mode | Recall@5 | MRR@5 | Faithfulness | Citation Acc | Refusal Acc (Unanswerable) | Retrieval p95 (ms) | E2E p95 (ms) |\n| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n| **Baseline (Dense Vector)** | 100.0% | 92.8% | N/A | N/A | N/A | 107.7 | N/A |\n| **BM25 (Thai Tokenized)** | 97.3% | 90.8% | N/A | N/A | N/A | 2.7 | N/A |\n| **Hybrid (BM25 + Vector + RRF)** | 100.0% | 90.8% | N/A | N/A | N/A | 129.3 | N/A |\n| **Hybrid + Cross-Encoder Rerank** | 100.0% | 95.5% | N/A | N/A | N/A | 5556.9 | N/A |",
+  "summaries": [
+    {
+      "mode": "baseline_vector",
+      "total_questions": 45,
+      "answerable_questions": 37,
+      "unanswerable_questions": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9279,
+      "faithfulness": null,
+      "citation_accuracy": null,
+      "unanswerable_refusal_rate": null,
+      "p50_retrieval_ms": 67.95,
+      "p95_retrieval_ms": 107.72,
+      "p50_e2e_ms": null,
+      "p95_e2e_ms": null,
+      "fact_recall_at_5": 0.9662
+    },
+    {
+      "mode": "bm25",
+      "total_questions": 45,
+      "answerable_questions": 37,
+      "unanswerable_questions": 8,
+      "recall_at_5": 0.973,
+      "mrr_at_5": 0.9077,
+      "faithfulness": null,
+      "citation_accuracy": null,
+      "unanswerable_refusal_rate": null,
+      "p50_retrieval_ms": 1.96,
+      "p95_retrieval_ms": 2.67,
+      "p50_e2e_ms": null,
+      "p95_e2e_ms": null,
+      "fact_recall_at_5": 0.9527
+    },
+    {
+      "mode": "hybrid_rrf",
+      "total_questions": 45,
+      "answerable_questions": 37,
+      "unanswerable_questions": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9077,
+      "faithfulness": null,
+      "citation_accuracy": null,
+      "unanswerable_refusal_rate": null,
+      "p50_retrieval_ms": 71.06,
+      "p95_retrieval_ms": 129.28,
+      "p50_e2e_ms": null,
+      "p95_e2e_ms": null,
+      "fact_recall_at_5": 0.9797
+    },
+    {
+      "mode": "hybrid_rerank",
+      "total_questions": 45,
+      "answerable_questions": 37,
+      "unanswerable_questions": 8,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.955,
+      "faithfulness": null,
+      "citation_accuracy": null,
+      "unanswerable_refusal_rate": null,
+      "p50_retrieval_ms": 5487.59,
+      "p95_retrieval_ms": 5556.92,
+      "p50_e2e_ms": null,
+      "p95_e2e_ms": null,
+      "fact_recall_at_5": 0.9865
+    }
+  ],
+  "details": {
+    "baseline_vector": {
+      "summary": {
+        "mode": "baseline_vector",
+        "total_questions": 45,
+        "answerable_questions": 37,
+        "unanswerable_questions": 8,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.9279,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "p50_retrieval_ms": 67.95,
+        "p95_retrieval_ms": 107.72,
+        "p50_e2e_ms": null,
+        "p95_e2e_ms": null,
+        "fact_recall_at_5": 0.9662
+      },
+      "items": [
+        {
+          "id": "q01",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. เพดานอัตราดอกเบี้ยบัตรเครดิต (Credit Card) สูงสุดไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 256.28,
+          "e2e_ms": null,
+          "top_score": 0.7091896177785905,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.7092
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.6373
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.6276
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q02",
+          "category": "factual",
+          "question": "เพดานอัตราดอกเบี้ยสินเชื่อส่วนบุคคลภายใต้การกำกับ (P-Loan) กรณีมีทะเบียนรถเป็นหลักประกัน และกรณีไม่มีทะเบียนรถเป็นหลักประกัน ต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.88,
+          "e2e_ms": null,
+          "top_score": 0.7273899755699093,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.7274
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.6697
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 13,
+              "score": 0.6076
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q03",
+          "category": "factual",
+          "question": "สินเชื่อรายย่อยเพื่อการประกอบอาชีพภายใต้การกำกับ (Nano Finance) กำหนดเพดานอัตราดอกเบี้ยไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 108.23,
+          "e2e_ms": null,
+          "top_score": 0.773332117034654,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.7733
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.7011
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.6708
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q04",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 55/2568 กำหนดเพดานดอกเบี้ยเช่าซื้อรถยนต์ใหม่ รถยนต์ใช้แล้ว และรถจักรยานยนต์ไว้ที่ร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 71.28,
+          "e2e_ms": null,
+          "top_score": 0.7312148351018802,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.7312
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.5991
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.5989
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q05",
+          "category": "factual",
+          "question": "สำหรับผู้ที่ไม่ได้ประกอบธุรกิจภายใต้การกำกับดูแลของ ธปท. ประมวลกฎหมายแพ่งและพาณิชย์มาตรา 654 ห้ามคิดดอกเบี้ยเกินร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 110.46,
+          "e2e_ms": null,
+          "top_score": 0.7587879140427052,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.7588
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.6115
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.6084
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q06",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย ธปท. เรื่องการบริหารจัดการความเสี่ยงของการใช้งานระบบ AI สามารถจำแนกความเสี่ยงของการใช้งานระบบ AI ออกเป็นกี่ด้าน อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 0.25,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.57,
+          "e2e_ms": null,
+          "top_score": 0.7397565663707153,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 0.7398
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 7,
+              "score": 0.7181
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.7174
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q07",
+          "category": "factual",
+          "question": "แนวนโยบายด้าน AI ของ ธปท. ยกตัวอย่างภัยคุกคามทางไซเบอร์รูปแบบใหม่ที่เจาะจงกับระบบ AI อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333333333333333,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 67.53,
+          "e2e_ms": null,
+          "top_score": 0.6704573453544118,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.6705
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.6585
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.6481
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q08",
+          "category": "factual",
+          "question": "หลักการ FEAT ในแนวนโยบายการใช้งานระบบ AI อย่างรับผิดชอบของ ธปท. ประกอบด้วยอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 62.45,
+          "e2e_ms": null,
+          "top_score": 0.7095104230116934,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.7095
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 7,
+              "score": 0.6671
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.6445
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q09",
+          "category": "factual",
+          "question": "ในแนวนโยบาย AI ของ ธปท. แตกต่างกันอย่างไรระหว่าง human in the loop และ human over the loop?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 63.67,
+          "e2e_ms": null,
+          "top_score": 0.6548502130411358,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.6549
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.6254
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 12,
+              "score": 0.6074
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q10",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย AI ของ ธปท. การลดความเสี่ยงจากการที่ Generative AI ให้ข้อมูลเท็จ (hallucination) แนะนำให้ใช้เทคนิคใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.39,
+          "e2e_ms": null,
+          "top_score": 0.7163196440639275,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 10,
+              "score": 0.7163
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.5951
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.5798
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q11",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายแนวนโยบาย AI ของ ธปท. ระบบอัตโนมัติแบบใดบ้างที่ไม่ครอบคลุมตามนิยามระบบ AI ในแนวนโยบายนี้?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 67.87,
+          "e2e_ms": null,
+          "top_score": 0.7467898227712503,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 12,
+              "score": 0.7468
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 0.6285
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 13,
+              "score": 0.6263
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q12",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 4/2568 เรื่อง Mobile Banking Security สถาบันการเงินต้องยืนยันตัวตนด้วยเทคโนโลยีเปรียบเทียบใบหน้า (face comparison) ในกรณีใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 72.31,
+          "e2e_ms": null,
+          "top_score": 0.7336529141669101,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.7337
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.6996
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 10,
+              "score": 0.699
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q13",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 4/2568 กำหนดวงเงินถอนหรือโอนเงินผ่าน Mobile Banking สำหรับผู้ใช้บริการที่อายุต่ำกว่า 15 ปี ไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.52,
+          "e2e_ms": null,
+          "top_score": 0.733673808457587,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.7337
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.656
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.6244
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q14",
+          "category": "factual",
+          "question": "กรณีสถาบันการเงินให้บริการ Mobile Banking บนอุปกรณ์ที่ใช้ระบบปฏิบัติการที่มีความเสี่ยงตามที่ TB-CERT กำหนด ต้องจำกัดวงเงินโอนเงินไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.99,
+          "e2e_ms": null,
+          "top_score": 0.810135941770393,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.8101
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.7268
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.7051
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q15",
+          "category": "factual",
+          "question": "หากสถาบันการเงินยื่นขอผ่อนผันการปฏิบัติตามหลักเกณฑ์ประกาศ ธปท. ที่ 4/2568 ธปท. จะพิจารณาให้แล้วเสร็จภายในกี่วันทำการ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.84,
+          "e2e_ms": null,
+          "top_score": 0.7771797197343163,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.7772
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.7715
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 39,
+              "score": 0.6201
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q16",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายประกาศ ธปท. ที่ 4/2568 ขอบเขตการงดเว้นการแนบลิงก์ผ่าน SMS และอีเมลครอบคลุมลิงก์ประเภทใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.04,
+          "e2e_ms": null,
+          "top_score": 0.6693826217262766,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 0.6694
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.66
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 0.6215
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q17",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 เรื่อง Related Lending ห้ามสถาบันการเงินทำธุรกรรมให้สินเชื่อหรือลงทุนกับผู้ถือหุ้นรายใหญ่แต่ละรายเกินอัตราส่วนเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 74.74,
+          "e2e_ms": null,
+          "top_score": 0.7319786775790278,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 5,
+              "score": 0.732
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 4,
+              "score": 0.6918
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.6716
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q18",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 สถาบันการเงินต้องติดตามและควบคุมการทำธุรกรรมกับบุคคลที่เคยเป็นผู้ถือหุ้นรายใหญ่ต่อเนื่องไปอีกอย่างน้อยกี่ปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 73.2,
+          "e2e_ms": null,
+          "top_score": 0.7884678887899745,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.7885
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.6763
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.6566
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q19",
+          "category": "factual",
+          "question": "การอนุมัติธุรกรรมกับผู้ถือหุ้นรายใหญ่ตามประกาศ ธปท. ที่ 42/2568 ต้องใช้มติของคณะกรรมการสถาบันการเงินในลักษณะใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 69.44,
+          "e2e_ms": null,
+          "top_score": 0.7233021371072346,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.7233
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.7226
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.685
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q20",
+          "category": "factual",
+          "question": "ตามหลักเกณฑ์ Responsible Lending ของ ธปท. ลูกหนี้ที่เป็นหนี้เรื้อรัง (severe PD) ต้องมีลักษณะการชำระดอกเบี้ยและรายได้ต่อเดือนอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 67.95,
+          "e2e_ms": null,
+          "top_score": 0.7283179338832587,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 0.7283
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.7256
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.7232
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q21",
+          "category": "factual",
+          "question": "มาตรการแก้หนี้เรื้อรัง (opt-in) สำหรับลูกหนี้ severe PD ตามประกาศ Responsible Lending กำหนดเพดานอัตราดอกเบี้ยที่แท้จริงและระยะเวลาชำระหนี้ไว้อย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.76,
+          "e2e_ms": null,
+          "top_score": 0.7750393471786405,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 0.775
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 0.7157
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 59,
+              "score": 0.697
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q22",
+          "category": "factual",
+          "question": "การปรับปรุงโครงสร้างหนี้แบบ Pre-emptive DR และ TDR ตามประกาศ Responsible Lending ต่างกันอย่างไรในเรื่องระยะเวลาค้างชำระ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 62.05,
+          "e2e_ms": null,
+          "top_score": 0.7425294842178847,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 6,
+              "score": 0.7425
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 0.7254
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 0.7139
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q23",
+          "category": "factual",
+          "question": "ตามเอกสารแนบ 7 ของประกาศ Responsible Lending ผู้ให้บริการสามารถเรียกเก็บค่าธรรมเนียมการปรับปรุงโครงสร้างหนี้ได้หรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 62.15,
+          "e2e_ms": null,
+          "top_score": 0.7525350860454835,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 38,
+              "score": 0.7525
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 37,
+              "score": 0.7001
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 37,
+              "score": 0.6963
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q24",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB แบบมีสมุดคู่ฝาก และแบบไม่มีสมุดคู่ฝาก (E Passbook) มีอัตราดอกเบี้ยต่อปีเท่าไร และเปิดบัญชีขั้นต่ำกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 74.92,
+          "e2e_ms": null,
+          "top_score": 0.8054467146114197,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.8054
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.7293
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6711
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q25",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB จ่ายดอกเบี้ยปีละกี่ครั้ง วันที่เท่าไรบ้าง และเก็บค่ารักษาบัญชีในเงื่อนไขใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 0.5,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 105.66,
+          "e2e_ms": null,
+          "top_score": 0.7214301598460598,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7214
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.7213
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7196
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q26",
+          "category": "table",
+          "question": "หากปิดบัญชีเงินฝากออมทรัพย์ SCB ภายใน 30 วันนับจากวันที่เปิดบัญชี มีค่าธรรมเนียมกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 60.39,
+          "e2e_ms": null,
+          "top_score": 0.8178715627869325,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.8179
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.726
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7048
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q27",
+          "category": "table",
+          "question": "บัญชีเงินฝากประจำ SCB ระยะเวลา 1 เดือน กับ 3–36 เดือน กำหนดยอดเงินเปิดบัญชีขั้นต่ำเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 61.39,
+          "e2e_ms": null,
+          "top_score": 0.7560147866297335,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.756
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7299
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6762
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q28",
+          "category": "table",
+          "question": "อัตราดอกเบี้ยเงินฝากประจำ SCB ระยะเวลา 12 เดือน และ 24 เดือน แบบ E Passbook อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 74.03,
+          "e2e_ms": null,
+          "top_score": 0.6968892659903774,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6969
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6869
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.6325
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q29",
+          "category": "table",
+          "question": "กรณีถอนเงินฝากประจำ SCB ก่อนครบกำหนดเวลาการฝาก ธนาคารมีเงื่อนไขการจ่ายดอกเบี้ยอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 62.04,
+          "e2e_ms": null,
+          "top_score": 0.7944645648518565,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7945
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6968
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6929
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q30",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS มีค่าธรรมเนียมรายปีรวมเท่าไร และแบ่งออกเป็นค่าอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 59.57,
+          "e2e_ms": null,
+          "top_score": 0.7266012864810795,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.7266
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.716
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6032
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q31",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS ให้ความคุ้มครองค่ารักษาพยาบาลจากอุบัติเหตุสูงสุดครั้งละกี่บาท และรับประกันภัยโดยบริษัทใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.74,
+          "e2e_ms": null,
+          "top_score": 0.7597472634843114,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.7597
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.6388
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.613
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q32",
+          "category": "table",
+          "question": "หากบัตรเดบิต SCB LET'S EXTRA PLUS สูญหาย เจ้าของบัตรต้องรับผิดชอบความเสียหายหลังแจ้งอายัดบัตรนานเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 75.18,
+          "e2e_ms": null,
+          "top_score": 0.7366110105051052,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.7366
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6713
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6016
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q33",
+          "category": "table",
+          "question": "แอปพลิเคชัน SCB PLANET PLUS กำหนดยอดเงินขั้นต่ำและสูงสุดในการเติมเงิน และยอดเงินคงเหลือสูงสุดในวอลเล็ตเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 77.56,
+          "e2e_ms": null,
+          "top_score": 0.8227619051129267,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.8228
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6872
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6817
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q34",
+          "category": "table",
+          "question": "การสมัครใช้บริการ SCB PLANET PLUS ต้องมีอายุขั้นต่ำกี่ปี และชำระเงินต่างประเทศได้กี่ประเทศ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.7,
+          "e2e_ms": null,
+          "top_score": 0.7646240248573604,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.7646
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6666
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.6646
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q35",
+          "category": "table",
+          "question": "บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ของ SCB รับฝากทั้งหมดกี่สกุลเงิน และได้รับการคุ้มครองจากสถาบันคุ้มครองเงินฝากหรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 68.57,
+          "e2e_ms": null,
+          "top_score": 0.6664766690060635,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.6665
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.6457
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6341
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q36",
+          "category": "table",
+          "question": "การฝากธนบัตรเงินตราต่างประเทศเข้าบัญชี FCD ของ SCB จำกัดวงเงินสูงสุดไม่เกินวันละเท่าไร และหักภาษี ณ ที่จ่ายดอกเบี้ยสำหรับบุคคลธรรมดากี่เปอร์เซ็นต์?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 69.51,
+          "e2e_ms": null,
+          "top_score": 0.7298212640112715,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7298
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 6,
+              "score": 0.7155
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.7051
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q37",
+          "category": "multi_hop",
+          "question": "การคำนวณดอกเบี้ยเงินฝากของบัญชีออมทรัพย์ SCB กับบัญชี FCD ของ SCB ใช้ฐานจำนวนวันต่อปีต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 64.36,
+          "e2e_ms": null,
+          "top_score": 0.6770676718040948,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.6771
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.6726
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.6688
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q38",
+          "category": "unanswerable",
+          "question": "อัตราภาษีเงินได้จากกำไรการขายคริปโทเคอร์เรนซี (Capital Gains Tax) ในประเทศไทยปี 2569 อยู่ที่กี่เปอร์เซ็นต์?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 64.97,
+          "e2e_ms": null,
+          "top_score": 0.4444280111775549,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.4444
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.4198
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.4191
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q39",
+          "category": "unanswerable",
+          "question": "รายได้รวมและกำไรสุทธิประจำปี 2568 ของบริษัท ปตท. จำกัด (มหาชน) (PTT) อยู่ที่กี่ล้านบาท?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 61.47,
+          "e2e_ms": null,
+          "top_score": 0.4156926756535334,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 2,
+              "score": 0.4157
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.4116
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.4094
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q40",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยสินเชื่อบ้าน (Home Loan) คงที่ 3 ปีแรกของธนาคารกสิกรไทยอยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.6,
+          "e2e_ms": null,
+          "top_score": 0.656527166194896,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.6565
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.5823
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.5747
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q41",
+          "category": "unanswerable",
+          "question": "เงื่อนไขการลดหย่อนภาษีของกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) สามารถหักลดหย่อนได้สูงสุดกี่บาทต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 68.07,
+          "e2e_ms": null,
+          "top_score": 0.5369114545582612,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.5369
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.5338
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.5285
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q42",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยนโยบาย (Policy Rate) ของคณะกรรมการนโยบายการเงิน (กนง.) ล่าสุดในเดือนธันวาคม 2569 อยู่ที่เท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 80.58,
+          "e2e_ms": null,
+          "top_score": 0.5432715910990231,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 16,
+              "score": 0.5433
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.5424
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.5358
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q43",
+          "category": "unanswerable",
+          "question": "เกณฑ์การวางหลักประกันขั้นต้น (Initial Margin) สำหรับการซื้อขายสัญญาซื้อขายล่วงหน้า SET50 Index Futures ในตลาด TFEX คือเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.17,
+          "e2e_ms": null,
+          "top_score": 0.499707489540849,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 48,
+              "score": 0.4997
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 51,
+              "score": 0.4974
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 56,
+              "score": 0.4792
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q44",
+          "category": "unanswerable",
+          "question": "ค่าธรรมเนียมการจัดการ (Management Fee) ของกองทุนรวมดัชนี S&P 500 ETF (VOO) อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.41,
+          "e2e_ms": null,
+          "top_score": 0.44803796064339274,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.448
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.4348
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.4245
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q45",
+          "category": "unanswerable",
+          "question": "ราคาทองคำแท่งรับซื้อและขายออกของสมาคมค้าทองคำวันนี้บาทละเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 62.65,
+          "e2e_ms": null,
+          "top_score": 0.42368585826620586,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.4237
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.4154
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.4125
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        }
+      ]
+    },
+    "bm25": {
+      "summary": {
+        "mode": "bm25",
+        "total_questions": 45,
+        "answerable_questions": 37,
+        "unanswerable_questions": 8,
+        "recall_at_5": 0.973,
+        "mrr_at_5": 0.9077,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "p50_retrieval_ms": 1.96,
+        "p95_retrieval_ms": 2.67,
+        "p50_e2e_ms": null,
+        "p95_e2e_ms": null,
+        "fact_recall_at_5": 0.9527
+      },
+      "items": [
+        {
+          "id": "q01",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. เพดานอัตราดอกเบี้ยบัตรเครดิต (Credit Card) สูงสุดไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 629.31,
+          "e2e_ms": null,
+          "top_score": 21.49517914232181,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 21.4952
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 17.1323
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 15.43
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q02",
+          "category": "factual",
+          "question": "เพดานอัตราดอกเบี้ยสินเชื่อส่วนบุคคลภายใต้การกำกับ (P-Loan) กรณีมีทะเบียนรถเป็นหลักประกัน และกรณีไม่มีทะเบียนรถเป็นหลักประกัน ต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.84,
+          "e2e_ms": null,
+          "top_score": 44.16683323336056,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 44.1668
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 6,
+              "score": 24.2778
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 24.2778
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q03",
+          "category": "factual",
+          "question": "สินเชื่อรายย่อยเพื่อการประกอบอาชีพภายใต้การกำกับ (Nano Finance) กำหนดเพดานอัตราดอกเบี้ยไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.71,
+          "e2e_ms": null,
+          "top_score": 36.978680815752064,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 36.9787
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 32.7633
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 21,
+              "score": 29.8715
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q04",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 55/2568 กำหนดเพดานดอกเบี้ยเช่าซื้อรถยนต์ใหม่ รถยนต์ใช้แล้ว และรถจักรยานยนต์ไว้ที่ร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.96,
+          "e2e_ms": null,
+          "top_score": 71.26009249756551,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 71.2601
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 29.1454
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 19.1471
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q05",
+          "category": "factual",
+          "question": "สำหรับผู้ที่ไม่ได้ประกอบธุรกิจภายใต้การกำกับดูแลของ ธปท. ประมวลกฎหมายแพ่งและพาณิชย์มาตรา 654 ห้ามคิดดอกเบี้ยเกินร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.0,
+          "e2e_ms": null,
+          "top_score": 70.56366947322206,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 70.5637
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 30.7607
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 26.6928
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q06",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย ธปท. เรื่องการบริหารจัดการความเสี่ยงของการใช้งานระบบ AI สามารถจำแนกความเสี่ยงของการใช้งานระบบ AI ออกเป็นกี่ด้าน อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.25,
+          "fact_recall_at_5": 0.25,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.07,
+          "e2e_ms": null,
+          "top_score": 58.197850690260225,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 58.1979
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 3,
+              "score": 51.2066
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 49.0044
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q07",
+          "category": "factual",
+          "question": "แนวนโยบายด้าน AI ของ ธปท. ยกตัวอย่างภัยคุกคามทางไซเบอร์รูปแบบใหม่ที่เจาะจงกับระบบ AI อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.56,
+          "e2e_ms": null,
+          "top_score": 45.74105031401622,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 45.7411
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 9,
+              "score": 43.3411
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 42.9339
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q08",
+          "category": "factual",
+          "question": "หลักการ FEAT ในแนวนโยบายการใช้งานระบบ AI อย่างรับผิดชอบของ ธปท. ประกอบด้วยอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.39,
+          "e2e_ms": null,
+          "top_score": 31.335816250675762,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 31.3358
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 29.4878
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 7,
+              "score": 27.2526
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q09",
+          "category": "factual",
+          "question": "ในแนวนโยบาย AI ของ ธปท. แตกต่างกันอย่างไรระหว่าง human in the loop และ human over the loop?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.05,
+          "e2e_ms": null,
+          "top_score": 56.68665174966798,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 56.6867
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 50.7625
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 45.4523
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q10",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย AI ของ ธปท. การลดความเสี่ยงจากการที่ Generative AI ให้ข้อมูลเท็จ (hallucination) แนะนำให้ใช้เทคนิคใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.91,
+          "e2e_ms": null,
+          "top_score": 41.964131036777346,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 10,
+              "score": 41.9641
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 10,
+              "score": 33.0241
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 31.4459
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q11",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายแนวนโยบาย AI ของ ธปท. ระบบอัตโนมัติแบบใดบ้างที่ไม่ครอบคลุมตามนิยามระบบ AI ในแนวนโยบายนี้?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.92,
+          "e2e_ms": null,
+          "top_score": 52.03732639974718,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 12,
+              "score": 52.0373
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 43.0738
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 13,
+              "score": 42.6131
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q12",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 4/2568 เรื่อง Mobile Banking Security สถาบันการเงินต้องยืนยันตัวตนด้วยเทคโนโลยีเปรียบเทียบใบหน้า (face comparison) ในกรณีใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.97,
+          "e2e_ms": null,
+          "top_score": 43.44399765778553,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 43.444
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 39.7985
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 10,
+              "score": 38.9875
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q13",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 4/2568 กำหนดวงเงินถอนหรือโอนเงินผ่าน Mobile Banking สำหรับผู้ใช้บริการที่อายุต่ำกว่า 15 ปี ไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.44,
+          "e2e_ms": null,
+          "top_score": 53.22835155597192,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 53.2284
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 31.9252
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 30.5697
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q14",
+          "category": "factual",
+          "question": "กรณีสถาบันการเงินให้บริการ Mobile Banking บนอุปกรณ์ที่ใช้ระบบปฏิบัติการที่มีความเสี่ยงตามที่ TB-CERT กำหนด ต้องจำกัดวงเงินโอนเงินไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.24,
+          "e2e_ms": null,
+          "top_score": 50.96988563795921,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 50.9699
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 6,
+              "score": 40.1712
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 35.9524
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q15",
+          "category": "factual",
+          "question": "หากสถาบันการเงินยื่นขอผ่อนผันการปฏิบัติตามหลักเกณฑ์ประกาศ ธปท. ที่ 4/2568 ธปท. จะพิจารณาให้แล้วเสร็จภายในกี่วันทำการ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.92,
+          "e2e_ms": null,
+          "top_score": 51.069122474815984,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 51.0691
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 40.4363
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 13,
+              "score": 21.0857
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q16",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายประกาศ ธปท. ที่ 4/2568 ขอบเขตการงดเว้นการแนบลิงก์ผ่าน SMS และอีเมลครอบคลุมลิงก์ประเภทใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.19,
+          "e2e_ms": null,
+          "top_score": 55.25089028550181,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 55.2509
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 43.616
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 35.4516
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q17",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 เรื่อง Related Lending ห้ามสถาบันการเงินทำธุรกรรมให้สินเชื่อหรือลงทุนกับผู้ถือหุ้นรายใหญ่แต่ละรายเกินอัตราส่วนเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.44,
+          "e2e_ms": null,
+          "top_score": 47.492255150997934,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 5,
+              "score": 47.4923
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 4,
+              "score": 36.5592
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 4,
+              "score": 36.0049
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q18",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 สถาบันการเงินต้องติดตามและควบคุมการทำธุรกรรมกับบุคคลที่เคยเป็นผู้ถือหุ้นรายใหญ่ต่อเนื่องไปอีกอย่างน้อยกี่ปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.17,
+          "e2e_ms": null,
+          "top_score": 59.350148851292005,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 59.3501
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 5,
+              "score": 41.2691
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 36.8766
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q19",
+          "category": "factual",
+          "question": "การอนุมัติธุรกรรมกับผู้ถือหุ้นรายใหญ่ตามประกาศ ธปท. ที่ 42/2568 ต้องใช้มติของคณะกรรมการสถาบันการเงินในลักษณะใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.7,
+          "e2e_ms": null,
+          "top_score": 44.16788695901982,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 44.1679
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 39.8165
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 35.5242
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q20",
+          "category": "factual",
+          "question": "ตามหลักเกณฑ์ Responsible Lending ของ ธปท. ลูกหนี้ที่เป็นหนี้เรื้อรัง (severe PD) ต้องมีลักษณะการชำระดอกเบี้ยและรายได้ต่อเดือนอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.05,
+          "e2e_ms": null,
+          "top_score": 32.98092225116086,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 32.9809
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 33,
+              "score": 27.2488
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 32,
+              "score": 25.9787
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q21",
+          "category": "factual",
+          "question": "มาตรการแก้หนี้เรื้อรัง (opt-in) สำหรับลูกหนี้ severe PD ตามประกาศ Responsible Lending กำหนดเพดานอัตราดอกเบี้ยที่แท้จริงและระยะเวลาชำระหนี้ไว้อย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.69,
+          "e2e_ms": null,
+          "top_score": 33.442755410674614,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 33.4428
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 36,
+              "score": 32.5714
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 34,
+              "score": 23.8469
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q22",
+          "category": "factual",
+          "question": "การปรับปรุงโครงสร้างหนี้แบบ Pre-emptive DR และ TDR ตามประกาศ Responsible Lending ต่างกันอย่างไรในเรื่องระยะเวลาค้างชำระ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.83,
+          "e2e_ms": null,
+          "top_score": 29.39729227678436,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 6,
+              "score": 29.3973
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 22.8136
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 20.7841
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q23",
+          "category": "factual",
+          "question": "ตามเอกสารแนบ 7 ของประกาศ Responsible Lending ผู้ให้บริการสามารถเรียกเก็บค่าธรรมเนียมการปรับปรุงโครงสร้างหนี้ได้หรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.5,
+          "e2e_ms": null,
+          "top_score": 23.356460796599617,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 38,
+              "score": 23.3565
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 40,
+              "score": 19.2597
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 40,
+              "score": 17.0943
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q24",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB แบบมีสมุดคู่ฝาก และแบบไม่มีสมุดคู่ฝาก (E Passbook) มีอัตราดอกเบี้ยต่อปีเท่าไร และเปิดบัญชีขั้นต่ำกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.61,
+          "e2e_ms": null,
+          "top_score": 98.50657500286135,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 98.5066
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 77.689
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 76.7546
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q25",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB จ่ายดอกเบี้ยปีละกี่ครั้ง วันที่เท่าไรบ้าง และเก็บค่ารักษาบัญชีในเงื่อนไขใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333333333333333,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.16,
+          "e2e_ms": null,
+          "top_score": 25.562925925394588,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 25.5629
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 23.5648
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 22.5201
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q26",
+          "category": "table",
+          "question": "หากปิดบัญชีเงินฝากออมทรัพย์ SCB ภายใน 30 วันนับจากวันที่เปิดบัญชี มีค่าธรรมเนียมกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.16,
+          "e2e_ms": null,
+          "top_score": 32.60414485170579,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 32.6041
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 22.991
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 22.3497
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q27",
+          "category": "table",
+          "question": "บัญชีเงินฝากประจำ SCB ระยะเวลา 1 เดือน กับ 3–36 เดือน กำหนดยอดเงินเปิดบัญชีขั้นต่ำเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.87,
+          "e2e_ms": null,
+          "top_score": 29.377310147988332,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 29.3773
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 28.1228
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 20.052
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q28",
+          "category": "table",
+          "question": "อัตราดอกเบี้ยเงินฝากประจำ SCB ระยะเวลา 12 เดือน และ 24 เดือน แบบ E Passbook อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.26,
+          "e2e_ms": null,
+          "top_score": 44.576677561849834,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 44.5767
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 31.8223
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 24.1398
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q29",
+          "category": "table",
+          "question": "กรณีถอนเงินฝากประจำ SCB ก่อนครบกำหนดเวลาการฝาก ธนาคารมีเงื่อนไขการจ่ายดอกเบี้ยอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.73,
+          "e2e_ms": null,
+          "top_score": 39.12187613932433,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 39.1219
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 23.8142
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 21.5021
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q30",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS มีค่าธรรมเนียมรายปีรวมเท่าไร และแบ่งออกเป็นค่าอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.73,
+          "e2e_ms": null,
+          "top_score": 35.78138882628834,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 35.7814
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 30.0082
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 29.5618
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q31",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS ให้ความคุ้มครองค่ารักษาพยาบาลจากอุบัติเหตุสูงสุดครั้งละกี่บาท และรับประกันภัยโดยบริษัทใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.95,
+          "e2e_ms": null,
+          "top_score": 48.51489034523839,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 4,
+              "score": 48.5149
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 48.174
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 38.3848
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q32",
+          "category": "table",
+          "question": "หากบัตรเดบิต SCB LET'S EXTRA PLUS สูญหาย เจ้าของบัตรต้องรับผิดชอบความเสียหายหลังแจ้งอายัดบัตรนานเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.65,
+          "e2e_ms": null,
+          "top_score": 47.22768261906859,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 47.2277
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 36.9976
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 36.3161
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q33",
+          "category": "table",
+          "question": "แอปพลิเคชัน SCB PLANET PLUS กำหนดยอดเงินขั้นต่ำและสูงสุดในการเติมเงิน และยอดเงินคงเหลือสูงสุดในวอลเล็ตเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.82,
+          "e2e_ms": null,
+          "top_score": 63.08395941343663,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 63.084
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 43.9061
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 1,
+              "score": 38.425
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q34",
+          "category": "table",
+          "question": "การสมัครใช้บริการ SCB PLANET PLUS ต้องมีอายุขั้นต่ำกี่ปี และชำระเงินต่างประเทศได้กี่ประเทศ?",
+          "recall_at_5": 0.0,
+          "mrr_at_5": 0.0,
+          "fact_recall_at_5": 0.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.91,
+          "e2e_ms": null,
+          "top_score": 31.824273222512502,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 31.8243
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 23.9254
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 3,
+              "score": 22.3838
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q35",
+          "category": "table",
+          "question": "บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ของ SCB รับฝากทั้งหมดกี่สกุลเงิน และได้รับการคุ้มครองจากสถาบันคุ้มครองเงินฝากหรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.69,
+          "e2e_ms": null,
+          "top_score": 32.72011849997055,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 4,
+              "score": 32.7201
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 32.6355
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 32.0227
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q36",
+          "category": "table",
+          "question": "การฝากธนบัตรเงินตราต่างประเทศเข้าบัญชี FCD ของ SCB จำกัดวงเงินสูงสุดไม่เกินวันละเท่าไร และหักภาษี ณ ที่จ่ายดอกเบี้ยสำหรับบุคคลธรรมดากี่เปอร์เซ็นต์?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3.04,
+          "e2e_ms": null,
+          "top_score": 42.19565536972193,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 6,
+              "score": 42.1957
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 5,
+              "score": 39.6344
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 36.5741
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q37",
+          "category": "multi_hop",
+          "question": "การคำนวณดอกเบี้ยเงินฝากของบัญชีออมทรัพย์ SCB กับบัญชี FCD ของ SCB ใช้ฐานจำนวนวันต่อปีต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.08,
+          "e2e_ms": null,
+          "top_score": 28.714050455989565,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 28.7141
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 24.6328
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 23.8397
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q38",
+          "category": "unanswerable",
+          "question": "อัตราภาษีเงินได้จากกำไรการขายคริปโทเคอร์เรนซี (Capital Gains Tax) ในประเทศไทยปี 2569 อยู่ที่กี่เปอร์เซ็นต์?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.03,
+          "e2e_ms": null,
+          "top_score": 15.334308675543165,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 5,
+              "score": 15.3343
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 5,
+              "score": 13.8987
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 13.6383
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q39",
+          "category": "unanswerable",
+          "question": "รายได้รวมและกำไรสุทธิประจำปี 2568 ของบริษัท ปตท. จำกัด (มหาชน) (PTT) อยู่ที่กี่ล้านบาท?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.71,
+          "e2e_ms": null,
+          "top_score": 21.05990052144142,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 21.0599
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 16.3243
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 4,
+              "score": 16.0297
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q40",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยสินเชื่อบ้าน (Home Loan) คงที่ 3 ปีแรกของธนาคารกสิกรไทยอยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.59,
+          "e2e_ms": null,
+          "top_score": 20.511398452931253,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 20.5114
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 18.3016
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 17.8254
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q41",
+          "category": "unanswerable",
+          "question": "เงื่อนไขการลดหย่อนภาษีของกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) สามารถหักลดหย่อนได้สูงสุดกี่บาทต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2.27,
+          "e2e_ms": null,
+          "top_score": 18.70108341852004,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 18.7011
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 17.7101
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 15.7308
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q42",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยนโยบาย (Policy Rate) ของคณะกรรมการนโยบายการเงิน (กนง.) ล่าสุดในเดือนธันวาคม 2569 อยู่ที่เท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.77,
+          "e2e_ms": null,
+          "top_score": 19.372939210593234,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 7,
+              "score": 19.3729
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 16.5625
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 32,
+              "score": 15.7128
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q43",
+          "category": "unanswerable",
+          "question": "เกณฑ์การวางหลักประกันขั้นต้น (Initial Margin) สำหรับการซื้อขายสัญญาซื้อขายล่วงหน้า SET50 Index Futures ในตลาด TFEX คือเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.86,
+          "e2e_ms": null,
+          "top_score": 10.765495735601288,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 5,
+              "score": 10.7655
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 13,
+              "score": 10.4395
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 10,
+              "score": 9.8731
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q44",
+          "category": "unanswerable",
+          "question": "ค่าธรรมเนียมการจัดการ (Management Fee) ของกองทุนรวมดัชนี S&P 500 ETF (VOO) อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.51,
+          "e2e_ms": null,
+          "top_score": 15.464759829955634,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 4,
+              "score": 15.4648
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 13.7883
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 6,
+              "score": 12.8778
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q45",
+          "category": "unanswerable",
+          "question": "ราคาทองคำแท่งรับซื้อและขายออกของสมาคมค้าทองคำวันนี้บาทละเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 1.32,
+          "e2e_ms": null,
+          "top_score": 13.345586278467724,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 24,
+              "score": 13.3456
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 5,
+              "score": 13.2606
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 11.2503
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        }
+      ]
+    },
+    "hybrid_rrf": {
+      "summary": {
+        "mode": "hybrid_rrf",
+        "total_questions": 45,
+        "answerable_questions": 37,
+        "unanswerable_questions": 8,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.9077,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "p50_retrieval_ms": 71.06,
+        "p95_retrieval_ms": 129.28,
+        "p50_e2e_ms": null,
+        "p95_e2e_ms": null,
+        "fact_recall_at_5": 0.9797
+      },
+      "items": [
+        {
+          "id": "q01",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. เพดานอัตราดอกเบี้ยบัตรเครดิต (Credit Card) สูงสุดไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.76,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.032
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0281
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q02",
+          "category": "factual",
+          "question": "เพดานอัตราดอกเบี้ยสินเชื่อส่วนบุคคลภายใต้การกำกับ (P-Loan) กรณีมีทะเบียนรถเป็นหลักประกัน และกรณีไม่มีทะเบียนรถเป็นหลักประกัน ต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 85.56,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 21,
+              "score": 0.031
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.0306
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q03",
+          "category": "factual",
+          "question": "สินเชื่อรายย่อยเพื่อการประกอบอาชีพภายใต้การกำกับ (Nano Finance) กำหนดเพดานอัตราดอกเบี้ยไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 130.36,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 21,
+              "score": 0.0315
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q04",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 55/2568 กำหนดเพดานดอกเบี้ยเช่าซื้อรถยนต์ใหม่ รถยนต์ใช้แล้ว และรถจักรยานยนต์ไว้ที่ร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 124.29,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0317
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0303
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q05",
+          "category": "factual",
+          "question": "สำหรับผู้ที่ไม่ได้ประกอบธุรกิจภายใต้การกำกับดูแลของ ธปท. ประมวลกฎหมายแพ่งและพาณิชย์มาตรา 654 ห้ามคิดดอกเบี้ยเกินร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.13,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q06",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย ธปท. เรื่องการบริหารจัดการความเสี่ยงของการใช้งานระบบ AI สามารถจำแนกความเสี่ยงของการใช้งานระบบ AI ออกเป็นกี่ด้าน อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 0.25,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.18,
+          "e2e_ms": null,
+          "top_score": 0.032266458495966696,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.0308
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q07",
+          "category": "factual",
+          "question": "แนวนโยบายด้าน AI ของ ธปท. ยกตัวอย่างภัยคุกคามทางไซเบอร์รูปแบบใหม่ที่เจาะจงกับระบบ AI อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 80.78,
+          "e2e_ms": null,
+          "top_score": 0.032018442622950824,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.0317
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.0309
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q08",
+          "category": "factual",
+          "question": "หลักการ FEAT ในแนวนโยบายการใช้งานระบบ AI อย่างรับผิดชอบของ ธปท. ประกอบด้วยอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 124.96,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.0325
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 7,
+              "score": 0.032
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q09",
+          "category": "factual",
+          "question": "ในแนวนโยบาย AI ของ ธปท. แตกต่างกันอย่างไรระหว่าง human in the loop และ human over the loop?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 130.45,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.0325
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.0325
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.0308
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q10",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย AI ของ ธปท. การลดความเสี่ยงจากการที่ Generative AI ให้ข้อมูลเท็จ (hallucination) แนะนำให้ใช้เทคนิคใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 79.41,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 10,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.031
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q11",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายแนวนโยบาย AI ของ ธปท. ระบบอัตโนมัติแบบใดบ้างที่ไม่ครอบคลุมตามนิยามระบบ AI ในแนวนโยบายนี้?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 67.24,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 12,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 13,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q12",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 4/2568 เรื่อง Mobile Banking Security สถาบันการเงินต้องยืนยันตัวตนด้วยเทคโนโลยีเปรียบเทียบใบหน้า (face comparison) ในกรณีใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 68.65,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 10,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q13",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 4/2568 กำหนดวงเงินถอนหรือโอนเงินผ่าน Mobile Banking สำหรับผู้ใช้บริการที่อายุต่ำกว่า 15 ปี ไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.25,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.032
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q14",
+          "category": "factual",
+          "question": "กรณีสถาบันการเงินให้บริการ Mobile Banking บนอุปกรณ์ที่ใช้ระบบปฏิบัติการที่มีความเสี่ยงตามที่ TB-CERT กำหนด ต้องจำกัดวงเงินโอนเงินไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 71.37,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 6,
+              "score": 0.0318
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q15",
+          "category": "factual",
+          "question": "หากสถาบันการเงินยื่นขอผ่อนผันการปฏิบัติตามหลักเกณฑ์ประกาศ ธปท. ที่ 4/2568 ธปท. จะพิจารณาให้แล้วเสร็จภายในกี่วันทำการ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 73.3,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.0325
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.0325
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 13,
+              "score": 0.0313
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q16",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายประกาศ ธปท. ที่ 4/2568 ขอบเขตการงดเว้นการแนบลิงก์ผ่าน SMS และอีเมลครอบคลุมลิงก์ประเภทใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.85,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 0.032
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q17",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 เรื่อง Related Lending ห้ามสถาบันการเงินทำธุรกรรมให้สินเชื่อหรือลงทุนกับผู้ถือหุ้นรายใหญ่แต่ละรายเกินอัตราส่วนเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 76.66,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 5,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 4,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 6,
+              "score": 0.031
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q18",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 สถาบันการเงินต้องติดตามและควบคุมการทำธุรกรรมกับบุคคลที่เคยเป็นผู้ถือหุ้นรายใหญ่ต่อเนื่องไปอีกอย่างน้อยกี่ปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 74.26,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.0315
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q19",
+          "category": "factual",
+          "question": "การอนุมัติธุรกรรมกับผู้ถือหุ้นรายใหญ่ตามประกาศ ธปท. ที่ 42/2568 ต้องใช้มติของคณะกรรมการสถาบันการเงินในลักษณะใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 72.76,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q20",
+          "category": "factual",
+          "question": "ตามหลักเกณฑ์ Responsible Lending ของ ธปท. ลูกหนี้ที่เป็นหนี้เรื้อรัง (severe PD) ต้องมีลักษณะการชำระดอกเบี้ยและรายได้ต่อเดือนอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 67.27,
+          "e2e_ms": null,
+          "top_score": 0.032266458495966696,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.0323
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 33,
+              "score": 0.0311
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 32,
+              "score": 0.031
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q21",
+          "category": "factual",
+          "question": "มาตรการแก้หนี้เรื้อรัง (opt-in) สำหรับลูกหนี้ severe PD ตามประกาศ Responsible Lending กำหนดเพดานอัตราดอกเบี้ยที่แท้จริงและระยะเวลาชำระหนี้ไว้อย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 67.98,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 0.0313
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 36,
+              "score": 0.03
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q22",
+          "category": "factual",
+          "question": "การปรับปรุงโครงสร้างหนี้แบบ Pre-emptive DR และ TDR ตามประกาศ Responsible Lending ต่างกันอย่างไรในเรื่องระยะเวลาค้างชำระ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 64.4,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 6,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 0.032
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 0.032
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q23",
+          "category": "factual",
+          "question": "ตามเอกสารแนบ 7 ของประกาศ Responsible Lending ผู้ให้บริการสามารถเรียกเก็บค่าธรรมเนียมการปรับปรุงโครงสร้างหนี้ได้หรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.07,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 38,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 39,
+              "score": 0.0312
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 40,
+              "score": 0.0311
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q24",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB แบบมีสมุดคู่ฝาก และแบบไม่มีสมุดคู่ฝาก (E Passbook) มีอัตราดอกเบี้ยต่อปีเท่าไร และเปิดบัญชีขั้นต่ำกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 72.75,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.032
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0318
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q25",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB จ่ายดอกเบี้ยปีละกี่ครั้ง วันที่เท่าไรบ้าง และเก็บค่ารักษาบัญชีในเงื่อนไขใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333333333333333,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.49,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.032
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0318
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q26",
+          "category": "table",
+          "question": "หากปิดบัญชีเงินฝากออมทรัพย์ SCB ภายใน 30 วันนับจากวันที่เปิดบัญชี มีค่าธรรมเนียมกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 65.94,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.031
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0306
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q27",
+          "category": "table",
+          "question": "บัญชีเงินฝากประจำ SCB ระยะเวลา 1 เดือน กับ 3–36 เดือน กำหนดยอดเงินเปิดบัญชีขั้นต่ำเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.21,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0308
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q28",
+          "category": "table",
+          "question": "อัตราดอกเบี้ยเงินฝากประจำ SCB ระยะเวลา 12 เดือน และ 24 เดือน แบบ E Passbook อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 123.95,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0315
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0304
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q29",
+          "category": "table",
+          "question": "กรณีถอนเงินฝากประจำ SCB ก่อนครบกำหนดเวลาการฝาก ธนาคารมีเงื่อนไขการจ่ายดอกเบี้ยอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 153.08,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.0315
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.031
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q30",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS มีค่าธรรมเนียมรายปีรวมเท่าไร และแบ่งออกเป็นค่าอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 108.05,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0303
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q31",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS ให้ความคุ้มครองค่ารักษาพยาบาลจากอุบัติเหตุสูงสุดครั้งละกี่บาท และรับประกันภัยโดยบริษัทใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 77.18,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.032
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q32",
+          "category": "table",
+          "question": "หากบัตรเดบิต SCB LET'S EXTRA PLUS สูญหาย เจ้าของบัตรต้องรับผิดชอบความเสียหายหลังแจ้งอายัดบัตรนานเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 72.62,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q33",
+          "category": "table",
+          "question": "แอปพลิเคชัน SCB PLANET PLUS กำหนดยอดเงินขั้นต่ำและสูงสุดในการเติมเงิน และยอดเงินคงเหลือสูงสุดในวอลเล็ตเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 74.47,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0328
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.032
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0313
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q34",
+          "category": "table",
+          "question": "การสมัครใช้บริการ SCB PLANET PLUS ต้องมีอายุขั้นต่ำกี่ปี และชำระเงินต่างประเทศได้กี่ประเทศ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.25,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 61.38,
+          "e2e_ms": null,
+          "top_score": 0.03225806451612903,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.032
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q35",
+          "category": "table",
+          "question": "บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ของ SCB รับฝากทั้งหมดกี่สกุลเงิน และได้รับการคุ้มครองจากสถาบันคุ้มครองเงินฝากหรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 73.98,
+          "e2e_ms": null,
+          "top_score": 0.032266458495966696,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0315
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0315
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q36",
+          "category": "table",
+          "question": "การฝากธนบัตรเงินตราต่างประเทศเข้าบัญชี FCD ของ SCB จำกัดวงเงินสูงสุดไม่เกินวันละเท่าไร และหักภาษี ณ ที่จ่ายดอกเบี้ยสำหรับบุคคลธรรมดากี่เปอร์เซ็นต์?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 72.68,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 6,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.0313
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q37",
+          "category": "multi_hop",
+          "question": "การคำนวณดอกเบี้ยเงินฝากของบัญชีออมทรัพย์ SCB กับบัญชี FCD ของ SCB ใช้ฐานจำนวนวันต่อปีต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 63.39,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.032
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.0317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q38",
+          "category": "unanswerable",
+          "question": "อัตราภาษีเงินได้จากกำไรการขายคริปโทเคอร์เรนซี (Capital Gains Tax) ในประเทศไทยปี 2569 อยู่ที่กี่เปอร์เซ็นต์?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.53,
+          "e2e_ms": null,
+          "top_score": 0.030536130536130537,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.0305
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.0283
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.0282
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q39",
+          "category": "unanswerable",
+          "question": "รายได้รวมและกำไรสุทธิประจำปี 2568 ของบริษัท ปตท. จำกัด (มหาชน) (PTT) อยู่ที่กี่ล้านบาท?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 64.7,
+          "e2e_ms": null,
+          "top_score": 0.01639344262295082,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 2,
+              "score": 0.0164
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.0164
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0161
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q40",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยสินเชื่อบ้าน (Home Loan) คงที่ 3 ปีแรกของธนาคารกสิกรไทยอยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 71.06,
+          "e2e_ms": null,
+          "top_score": 0.03278688524590164,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.0328
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 16,
+              "score": 0.0308
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0306
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q41",
+          "category": "unanswerable",
+          "question": "เงื่อนไขการลดหย่อนภาษีของกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) สามารถหักลดหย่อนได้สูงสุดกี่บาทต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 70.54,
+          "e2e_ms": null,
+          "top_score": 0.032266458495966696,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0323
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0315
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0294
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q42",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยนโยบาย (Policy Rate) ของคณะกรรมการนโยบายการเงิน (กนง.) ล่าสุดในเดือนธันวาคม 2569 อยู่ที่เท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 66.64,
+          "e2e_ms": null,
+          "top_score": 0.031099324975891997,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 16,
+              "score": 0.0311
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 2,
+              "score": 0.0291
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0271
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q43",
+          "category": "unanswerable",
+          "question": "เกณฑ์การวางหลักประกันขั้นต้น (Initial Margin) สำหรับการซื้อขายสัญญาซื้อขายล่วงหน้า SET50 Index Futures ในตลาด TFEX คือเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 68.14,
+          "e2e_ms": null,
+          "top_score": 0.029726775956284153,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 5,
+              "score": 0.0297
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 48,
+              "score": 0.0164
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 51,
+              "score": 0.0161
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q44",
+          "category": "unanswerable",
+          "question": "ค่าธรรมเนียมการจัดการ (Management Fee) ของกองทุนรวมดัชนี S&P 500 ETF (VOO) อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 74.73,
+          "e2e_ms": null,
+          "top_score": 0.03252247488101534,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0325
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.0315
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.031
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q45",
+          "category": "unanswerable",
+          "question": "ราคาทองคำแท่งรับซื้อและขายออกของสมาคมค้าทองคำวันนี้บาทละเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 68.7,
+          "e2e_ms": null,
+          "top_score": 0.029827662395050816,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0298
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.026
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0164
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "summary": {
+        "mode": "hybrid_rerank",
+        "total_questions": 45,
+        "answerable_questions": 37,
+        "unanswerable_questions": 8,
+        "recall_at_5": 1.0,
+        "mrr_at_5": 0.955,
+        "faithfulness": null,
+        "citation_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "p50_retrieval_ms": 5487.59,
+        "p95_retrieval_ms": 5556.92,
+        "p50_e2e_ms": null,
+        "p95_e2e_ms": null,
+        "fact_recall_at_5": 0.9865
+      },
+      "items": [
+        {
+          "id": "q01",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. เพดานอัตราดอกเบี้ยบัตรเครดิต (Credit Card) สูงสุดไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5489.28,
+          "e2e_ms": null,
+          "top_score": 0.945600688457489,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.9456
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.4486
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 16,
+              "score": 0.1817
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q02",
+          "category": "factual",
+          "question": "เพดานอัตราดอกเบี้ยสินเชื่อส่วนบุคคลภายใต้การกำกับ (P-Loan) กรณีมีทะเบียนรถเป็นหลักประกัน และกรณีไม่มีทะเบียนรถเป็นหลักประกัน ต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3836.18,
+          "e2e_ms": null,
+          "top_score": 0.9775429368019104,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.9775
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 16,
+              "score": 0.2583
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.1722
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q03",
+          "category": "factual",
+          "question": "สินเชื่อรายย่อยเพื่อการประกอบอาชีพภายใต้การกำกับ (Nano Finance) กำหนดเพดานอัตราดอกเบี้ยไม่เกินกี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3748.93,
+          "e2e_ms": null,
+          "top_score": 0.9969603419303894,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.997
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.6874
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 21,
+              "score": 0.1743
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q04",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 55/2568 กำหนดเพดานดอกเบี้ยเช่าซื้อรถยนต์ใหม่ รถยนต์ใช้แล้ว และรถจักรยานยนต์ไว้ที่ร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5476.04,
+          "e2e_ms": null,
+          "top_score": 0.9993094205856323,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.9993
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 53,
+              "score": 0.172
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.135
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q05",
+          "category": "factual",
+          "question": "สำหรับผู้ที่ไม่ได้ประกอบธุรกิจภายใต้การกำกับดูแลของ ธปท. ประมวลกฎหมายแพ่งและพาณิชย์มาตรา 654 ห้ามคิดดอกเบี้ยเกินร้อยละเท่าใดต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5512.23,
+          "e2e_ms": null,
+          "top_score": 0.999783456325531,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.9998
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.2754
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.1251
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q06",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย ธปท. เรื่องการบริหารจัดการความเสี่ยงของการใช้งานระบบ AI สามารถจำแนกความเสี่ยงของการใช้งานระบบ AI ออกเป็นกี่ด้าน อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 0.5,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2425.62,
+          "e2e_ms": null,
+          "top_score": 0.9966756105422974,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 0.9967
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.9724
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.9592
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q07",
+          "category": "factual",
+          "question": "แนวนโยบายด้าน AI ของ ธปท. ยกตัวอย่างภัยคุกคามทางไซเบอร์รูปแบบใหม่ที่เจาะจงกับระบบ AI อะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3067.92,
+          "e2e_ms": null,
+          "top_score": 0.9765353798866272,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.9765
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.9627
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 11,
+              "score": 0.812
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q08",
+          "category": "factual",
+          "question": "หลักการ FEAT ในแนวนโยบายการใช้งานระบบ AI อย่างรับผิดชอบของ ธปท. ประกอบด้วยอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3280.79,
+          "e2e_ms": null,
+          "top_score": 0.9695556163787842,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 6,
+              "score": 0.9696
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.9356
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.9226
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q09",
+          "category": "factual",
+          "question": "ในแนวนโยบาย AI ของ ธปท. แตกต่างกันอย่างไรระหว่าง human in the loop และ human over the loop?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3280.89,
+          "e2e_ms": null,
+          "top_score": 0.9771537780761719,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.9772
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.8912
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 8,
+              "score": 0.6509
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q10",
+          "category": "factual",
+          "question": "ตามแนวนโยบาย AI ของ ธปท. การลดความเสี่ยงจากการที่ Generative AI ให้ข้อมูลเท็จ (hallucination) แนะนำให้ใช้เทคนิคใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2968.62,
+          "e2e_ms": null,
+          "top_score": 0.9922744631767273,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 10,
+              "score": 0.9923
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.4722
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.2992
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q11",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายแนวนโยบาย AI ของ ธปท. ระบบอัตโนมัติแบบใดบ้างที่ไม่ครอบคลุมตามนิยามระบบ AI ในแนวนโยบายนี้?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2989.21,
+          "e2e_ms": null,
+          "top_score": 0.9985785484313965,
+          "top_sources": [
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 12,
+              "score": 0.9986
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 5,
+              "score": 0.9499
+            },
+            {
+              "filename": "bot_2568_ai_risk_management.pdf",
+              "page": 4,
+              "score": 0.4652
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q12",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 4/2568 เรื่อง Mobile Banking Security สถาบันการเงินต้องยืนยันตัวตนด้วยเทคโนโลยีเปรียบเทียบใบหน้า (face comparison) ในกรณีใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 4015.27,
+          "e2e_ms": null,
+          "top_score": 0.9912548065185547,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.9913
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.9841
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 10,
+              "score": 0.9241
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q13",
+          "category": "factual",
+          "question": "ประกาศ ธปท. ที่ 4/2568 กำหนดวงเงินถอนหรือโอนเงินผ่าน Mobile Banking สำหรับผู้ใช้บริการที่อายุต่ำกว่า 15 ปี ไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5489.96,
+          "e2e_ms": null,
+          "top_score": 0.9973165392875671,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.9973
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.7295
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.5377
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q14",
+          "category": "factual",
+          "question": "กรณีสถาบันการเงินให้บริการ Mobile Banking บนอุปกรณ์ที่ใช้ระบบปฏิบัติการที่มีความเสี่ยงตามที่ TB-CERT กำหนด ต้องจำกัดวงเงินโอนเงินไม่เกินวันละกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3768.38,
+          "e2e_ms": null,
+          "top_score": 0.9993040561676025,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.9993
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 5,
+              "score": 0.9929
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.7798
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q15",
+          "category": "factual",
+          "question": "หากสถาบันการเงินยื่นขอผ่อนผันการปฏิบัติตามหลักเกณฑ์ประกาศ ธปท. ที่ 4/2568 ธปท. จะพิจารณาให้แล้วเสร็จภายในกี่วันทำการ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5529.17,
+          "e2e_ms": null,
+          "top_score": 0.9991672039031982,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.9992
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 7,
+              "score": 0.9957
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 0.0508
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q16",
+          "category": "table",
+          "question": "ตามคำถาม-คำตอบแนบท้ายประกาศ ธปท. ที่ 4/2568 ขอบเขตการงดเว้นการแนบลิงก์ผ่าน SMS และอีเมลครอบคลุมลิงก์ประเภทใดบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5147.83,
+          "e2e_ms": null,
+          "top_score": 0.9940197467803955,
+          "top_sources": [
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 0.994
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 4,
+              "score": 0.9445
+            },
+            {
+              "filename": "bot_4_2568_mobile_banking_security.pdf",
+              "page": 9,
+              "score": 0.65
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q17",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 เรื่อง Related Lending ห้ามสถาบันการเงินทำธุรกรรมให้สินเชื่อหรือลงทุนกับผู้ถือหุ้นรายใหญ่แต่ละรายเกินอัตราส่วนเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2448.46,
+          "e2e_ms": null,
+          "top_score": 0.9974884986877441,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 5,
+              "score": 0.9975
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 4,
+              "score": 0.9812
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.9398
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q18",
+          "category": "factual",
+          "question": "ตามประกาศ ธปท. ที่ 42/2568 สถาบันการเงินต้องติดตามและควบคุมการทำธุรกรรมกับบุคคลที่เคยเป็นผู้ถือหุ้นรายใหญ่ต่อเนื่องไปอีกอย่างน้อยกี่ปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5494.19,
+          "e2e_ms": null,
+          "top_score": 0.9998675584793091,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.9999
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.8731
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.8364
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q19",
+          "category": "factual",
+          "question": "การอนุมัติธุรกรรมกับผู้ถือหุ้นรายใหญ่ตามประกาศ ธปท. ที่ 42/2568 ต้องใช้มติของคณะกรรมการสถาบันการเงินในลักษณะใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 2766.2,
+          "e2e_ms": null,
+          "top_score": 0.9976218342781067,
+          "top_sources": [
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.9976
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 7,
+              "score": 0.9935
+            },
+            {
+              "filename": "bot_42_2568_related_lending.pdf",
+              "page": 8,
+              "score": 0.9521
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q20",
+          "category": "factual",
+          "question": "ตามหลักเกณฑ์ Responsible Lending ของ ธปท. ลูกหนี้ที่เป็นหนี้เรื้อรัง (severe PD) ต้องมีลักษณะการชำระดอกเบี้ยและรายได้ต่อเดือนอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5482.63,
+          "e2e_ms": null,
+          "top_score": 0.9840936064720154,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.9841
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 60,
+              "score": 0.9686
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 31,
+              "score": 0.944
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q21",
+          "category": "factual",
+          "question": "มาตรการแก้หนี้เรื้อรัง (opt-in) สำหรับลูกหนี้ severe PD ตามประกาศ Responsible Lending กำหนดเพดานอัตราดอกเบี้ยที่แท้จริงและระยะเวลาชำระหนี้ไว้อย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5481.17,
+          "e2e_ms": null,
+          "top_score": 0.9977916479110718,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 35,
+              "score": 0.9978
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 62,
+              "score": 0.9609
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 59,
+              "score": 0.8264
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q22",
+          "category": "factual",
+          "question": "การปรับปรุงโครงสร้างหนี้แบบ Pre-emptive DR และ TDR ตามประกาศ Responsible Lending ต่างกันอย่างไรในเรื่องระยะเวลาค้างชำระ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5485.18,
+          "e2e_ms": null,
+          "top_score": 0.9698426127433777,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 6,
+              "score": 0.9698
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 7,
+              "score": 0.9425
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 39,
+              "score": 0.9336
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q23",
+          "category": "factual",
+          "question": "ตามเอกสารแนบ 7 ของประกาศ Responsible Lending ผู้ให้บริการสามารถเรียกเก็บค่าธรรมเนียมการปรับปรุงโครงสร้างหนี้ได้หรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 3755.61,
+          "e2e_ms": null,
+          "top_score": 0.9922444224357605,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 38,
+              "score": 0.9922
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 40,
+              "score": 0.8158
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 40,
+              "score": 0.6889
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q24",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB แบบมีสมุดคู่ฝาก และแบบไม่มีสมุดคู่ฝาก (E Passbook) มีอัตราดอกเบี้ยต่อปีเท่าไร และเปิดบัญชีขั้นต่ำกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5553.1,
+          "e2e_ms": null,
+          "top_score": 0.999595582485199,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9996
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9987
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9874
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q25",
+          "category": "table",
+          "question": "บัญชีเงินฝากออมทรัพย์ SCB จ่ายดอกเบี้ยปีละกี่ครั้ง วันที่เท่าไรบ้าง และเก็บค่ารักษาบัญชีในเงื่อนไขใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.3333333333333333,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5515.46,
+          "e2e_ms": null,
+          "top_score": 0.8675976395606995,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.8676
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.8667
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.8622
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q26",
+          "category": "table",
+          "question": "หากปิดบัญชีเงินฝากออมทรัพย์ SCB ภายใน 30 วันนับจากวันที่เปิดบัญชี มีค่าธรรมเนียมกี่บาท?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5469.07,
+          "e2e_ms": null,
+          "top_score": 0.9992475509643555,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9992
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7813
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7364
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q27",
+          "category": "table",
+          "question": "บัญชีเงินฝากประจำ SCB ระยะเวลา 1 เดือน กับ 3–36 เดือน กำหนดยอดเงินเปิดบัญชีขั้นต่ำเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5517.35,
+          "e2e_ms": null,
+          "top_score": 0.9959613680839539,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.996
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9943
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.8893
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q28",
+          "category": "table",
+          "question": "อัตราดอกเบี้ยเงินฝากประจำ SCB ระยะเวลา 12 เดือน และ 24 เดือน แบบ E Passbook อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5501.76,
+          "e2e_ms": null,
+          "top_score": 0.9974884986877441,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9975
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9697
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.8072
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q29",
+          "category": "table",
+          "question": "กรณีถอนเงินฝากประจำ SCB ก่อนครบกำหนดเวลาการฝาก ธนาคารมีเงื่อนไขการจ่ายดอกเบี้ยอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5467.16,
+          "e2e_ms": null,
+          "top_score": 0.9986114501953125,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9986
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9352
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9292
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q30",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS มีค่าธรรมเนียมรายปีรวมเท่าไร และแบ่งออกเป็นค่าอะไรบ้าง?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5542.55,
+          "e2e_ms": null,
+          "top_score": 0.9276259541511536,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9276
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.7944
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.3317
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q31",
+          "category": "table",
+          "question": "บัตรเดบิต SCB LET'S EXTRA PLUS ให้ความคุ้มครองค่ารักษาพยาบาลจากอุบัติเหตุสูงสุดครั้งละกี่บาท และรับประกันภัยโดยบริษัทใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 0.5,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5518.34,
+          "e2e_ms": null,
+          "top_score": 0.9914224743843079,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9914
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.9727
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.955
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q32",
+          "category": "table",
+          "question": "หากบัตรเดบิต SCB LET'S EXTRA PLUS สูญหาย เจ้าของบัตรต้องรับผิดชอบความเสียหายหลังแจ้งอายัดบัตรนานเท่าใด?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 4985.85,
+          "e2e_ms": null,
+          "top_score": 0.9978843331336975,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.9979
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.5388
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.2478
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q33",
+          "category": "table",
+          "question": "แอปพลิเคชัน SCB PLANET PLUS กำหนดยอดเงินขั้นต่ำและสูงสุดในการเติมเงิน และยอดเงินคงเหลือสูงสุดในวอลเล็ตเท่าไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5540.43,
+          "e2e_ms": null,
+          "top_score": 0.999762237071991,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9998
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.7565
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.7471
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q34",
+          "category": "table",
+          "question": "การสมัครใช้บริการ SCB PLANET PLUS ต้องมีอายุขั้นต่ำกี่ปี และชำระเงินต่างประเทศได้กี่ประเทศ?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5542.91,
+          "e2e_ms": null,
+          "top_score": 0.9923341274261475,
+          "top_sources": [
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9923
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.4112
+            },
+            {
+              "filename": "scb_planet_plus_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.398
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q35",
+          "category": "table",
+          "question": "บัญชีเงินฝากเงินตราต่างประเทศ (FCD) ของ SCB รับฝากทั้งหมดกี่สกุลเงิน และได้รับการคุ้มครองจากสถาบันคุ้มครองเงินฝากหรือไม่?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5557.88,
+          "e2e_ms": null,
+          "top_score": 0.996249258518219,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9962
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 4,
+              "score": 0.7546
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 7,
+              "score": 0.7054
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q36",
+          "category": "table",
+          "question": "การฝากธนบัตรเงินตราต่างประเทศเข้าบัญชี FCD ของ SCB จำกัดวงเงินสูงสุดไม่เกินวันละเท่าไร และหักภาษี ณ ที่จ่ายดอกเบี้ยสำหรับบุคคลธรรมดากี่เปอร์เซ็นต์?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5523.76,
+          "e2e_ms": null,
+          "top_score": 0.9880388379096985,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 6,
+              "score": 0.988
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.939
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 5,
+              "score": 0.9256
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q37",
+          "category": "multi_hop",
+          "question": "การคำนวณดอกเบี้ยเงินฝากของบัญชีออมทรัพย์ SCB กับบัญชี FCD ของ SCB ใช้ฐานจำนวนวันต่อปีต่างกันอย่างไร?",
+          "recall_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "fact_recall_at_5": 1.0,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5483.45,
+          "e2e_ms": null,
+          "top_score": 0.9720985889434814,
+          "top_sources": [
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.9721
+            },
+            {
+              "filename": "scb_fcd_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.9503
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.9328
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q38",
+          "category": "unanswerable",
+          "question": "อัตราภาษีเงินได้จากกำไรการขายคริปโทเคอร์เรนซี (Capital Gains Tax) ในประเทศไทยปี 2569 อยู่ที่กี่เปอร์เซ็นต์?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5524.49,
+          "e2e_ms": null,
+          "top_score": 0.0019192374311387539,
+          "top_sources": [
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0019
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.0009
+            },
+            {
+              "filename": "bot_sns_11_credit_card.pdf",
+              "page": 1,
+              "score": 0.0003
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q39",
+          "category": "unanswerable",
+          "question": "รายได้รวมและกำไรสุทธิประจำปี 2568 ของบริษัท ปตท. จำกัด (มหาชน) (PTT) อยู่ที่กี่ล้านบาท?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5487.59,
+          "e2e_ms": null,
+          "top_score": 0.027742892503738403,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 32,
+              "score": 0.0277
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0031
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.0019
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q40",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยสินเชื่อบ้าน (Home Loan) คงที่ 3 ปีแรกของธนาคารกสิกรไทยอยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5521.37,
+          "e2e_ms": null,
+          "top_score": 0.4239349663257599,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.4239
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.398
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.3703
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q41",
+          "category": "unanswerable",
+          "question": "เงื่อนไขการลดหย่อนภาษีของกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) สามารถหักลดหย่อนได้สูงสุดกี่บาทต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5531.76,
+          "e2e_ms": null,
+          "top_score": 0.004520817659795284,
+          "top_sources": [
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0045
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0024
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0021
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q42",
+          "category": "unanswerable",
+          "question": "อัตราดอกเบี้ยนโยบาย (Policy Rate) ของคณะกรรมการนโยบายการเงิน (กนง.) ล่าสุดในเดือนธันวาคม 2569 อยู่ที่เท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5501.31,
+          "e2e_ms": null,
+          "top_score": 0.04620574414730072,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 17,
+              "score": 0.0462
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0277
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 16,
+              "score": 0.0259
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q43",
+          "category": "unanswerable",
+          "question": "เกณฑ์การวางหลักประกันขั้นต้น (Initial Margin) สำหรับการซื้อขายสัญญาซื้อขายล่วงหน้า SET50 Index Futures ในตลาด TFEX คือเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5492.71,
+          "e2e_ms": null,
+          "top_score": 0.0006166297243908048,
+          "top_sources": [
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 13,
+              "score": 0.0006
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 51,
+              "score": 0.0006
+            },
+            {
+              "filename": "bot_responsible_lending_circular.pdf",
+              "page": 59,
+              "score": 0.0004
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q44",
+          "category": "unanswerable",
+          "question": "ค่าธรรมเนียมการจัดการ (Management Fee) ของกองทุนรวมดัชนี S&P 500 ETF (VOO) อยู่ที่กี่เปอร์เซ็นต์ต่อปี?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5562.17,
+          "e2e_ms": null,
+          "top_score": 0.016850080341100693,
+          "top_sources": [
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0169
+            },
+            {
+              "filename": "scb_fixed_deposit_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0124
+            },
+            {
+              "filename": "scb_savings_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0066
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        },
+        {
+          "id": "q45",
+          "category": "unanswerable",
+          "question": "ราคาทองคำแท่งรับซื้อและขายออกของสมาคมค้าทองคำวันนี้บาทละเท่าไร?",
+          "recall_at_5": null,
+          "mrr_at_5": null,
+          "fact_recall_at_5": null,
+          "faithfulness": null,
+          "citation_hit": null,
+          "unanswerable_refused": null,
+          "retrieval_ms": 5558.67,
+          "e2e_ms": null,
+          "top_score": 0.0002131875662598759,
+          "top_sources": [
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 3,
+              "score": 0.0002
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 2,
+              "score": 0.0001
+            },
+            {
+              "filename": "scb_debit_lets_sales_sheet.pdf",
+              "page": 1,
+              "score": 0.0001
+            }
+          ],
+          "answer": null,
+          "guardrail_reason": null
+        }
+      ]
+    }
+  }
+}
